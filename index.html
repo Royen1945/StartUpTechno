@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="RuangRaga membantu keluarga mengelola jadwal obat, rekam medis, dan akses darurat lansia dalam satu platform web.">
+    <title>RuangRaga — Merawat lebih teratur, hati lebih tenang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Navigasi utama">
+            <a class="brand" href="#beranda" aria-label="RuangRaga, beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                RuangRaga
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara kerja</a>
+                <a href="#daftar">Daftar keluarga</a>
+                <a href="#profil">Profil kesehatan</a>
+                <a href="#jadwal-obat">Jadwal obat</a>
+                <a href="#riwayat-medis">Riwayat medis</a>
+                <a href="#emergency-qr">Emergency QR</a>
+                <a href="#manfaat">Manfaat</a>
+            </div>
+            <a class="nav-cta" href="#daftar">Daftar akun <span aria-hidden="true">→</span></a>
+            <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="beranda">
+            <div class="shell hero-grid">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Merawat dengan lebih teratur</div>
+                    <h1>Perhatian untuk mereka, <span>tenang untukmu.</span></h1>
+                    <p class="hero-copy">Satu ruang sederhana untuk mengelola obat, catatan kesehatan, dan kebutuhan darurat orang-orang tersayang. Tanpa perlu instal aplikasi.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#daftar">Daftar akun keluarga <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="#fitur">Lihat fitur <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    </div>
+                    <div class="hero-note">
+                        <div class="avatar-stack" aria-hidden="true"><span>👩🏻</span><span>👴🏼</span><span>👩🏽</span></div>
+                        <span>Untuk keluarga yang ingin merawat sepenuh hati</span>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Pratinjau dashboard pengelolaan kesehatan keluarga">
+                    <div class="art-blob"></div><div class="art-sun"></div>
+                    <div class="float-note family">
+                        <span class="float-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m17-12v6m3-3h-6M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span><strong>3 profil keluarga</strong><small>Semua dalam satu akun</small></span>
+                    </div>
+                    <div class="dashboard">
+                        <div class="dash-top">
+                            <div class="dash-greeting">Selamat pagi, Rani <strong>Ringkasan keluarga</strong></div>
+                            <span class="bell"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </div>
+                        <div class="patient-card">
+                            <span class="patient-avatar" aria-hidden="true">👵🏼</span>
+                            <span class="patient-info"><strong>Ibu Siti Rahmawati</strong><small>Profil kesehatan · diperbarui hari ini</small></span>
+                            <span class="tag">Aktif</span>
+                        </div>
+                        <div class="dash-section-head"><strong>Pengingat hari ini</strong><span>Selasa, 08.00</span></div>
+                        <div class="medicine">
+                            <span class="pill-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10.5 20.5 10-10a5.66 5.66 0 0 0-8-8l-10 10a5.66 5.66 0 0 0 8 8ZM8.5 8.5l7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="medicine-copy"><strong>Vitamin D</strong><small>Sesudah sarapan · 1 tablet</small></span><span class="time">08.00</span>
+                        </div>
+                        <div class="medicine">
+                            <span class="pill-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10.5 20.5 10-10a5.66 5.66 0 0 0-8-8l-10 10a5.66 5.66 0 0 0 8 8ZM8.5 8.5l7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="medicine-copy"><strong>Obat tekanan darah</strong><small>Setelah makan · 1 tablet</small></span><span class="time">19.00</span>
+                        </div>
+                        <div class="dash-bottom">
+                            <div class="mini-card"><span class="mini-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Kontrol dokter</strong><small>Jumat, 28 November</small></div>
+                            <div class="mini-card qr-card"><span class="mini-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0v3h3m4-3v7h-4m-3 0v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>Emergency QR</strong><small>Akses informasi darurat</small></div>
+                        </div>
+                    </div>
+                    <div class="float-note med">
+                        <span class="float-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v4l2.5 2.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span><strong>Jadwal obat teratur</strong><small>Pengingat tepat waktu</small></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-white" id="fitur">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Semua yang dibutuhkan</div>
+                    <h2>Merawat banyak hal.<br>Mulai dari satu tempat.</h2>
+                    <p>Layanan SaaS berbasis web yang membantu keluarga merapikan perawatan kesehatan—langsung dari browser, tanpa instalasi aplikasi.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m17-12v6m3-3h-6M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <h3>Profil untuk seisi keluarga</h3>
+                        <p>Kelola dan pisahkan catatan kesehatan beberapa anggota keluarga atau lansia dari satu akun.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v4l2.5 2.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <h3>Pengingat obat harian</h3>
+                        <p>Susun jadwal minum obat dan bantu keluarga mengingat waktu serta aturan konsumsinya.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <h3>Rekam medis digital</h3>
+                        <p>Simpan foto resep, hasil lab, dan catatan penting agar mudah dicari saat dibutuhkan.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0v3h3m4-3v7h-4m-3 0v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <h3>Emergency QR</h3>
+                        <p>Kode QR darurat membantu tenaga medis melihat informasi kesehatan penting dengan cepat.</p>
+                        <a class="step-action" href="#emergency-qr">Buat Emergency QR <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+                <p class="tech-note">Dirancang dengan antarmuka minimalis dan pencatatan terstruktur menggunakan basis data relasional.</p>
+            </div>
+        </section>
+
+        <section class="section" id="cara-kerja">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Mulai dengan mudah</div>
+                    <h2>Langkah kecil, perawatan lebih terarah.</h2>
+                    <p>Dirancang supaya keluarga bisa langsung mulai, tanpa instalasi dan tanpa alur yang rumit.</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step"><span class="step-number">01</span><h3>Daftar di web</h3><p>Buat akun keluarga dengan cepat melalui browser di ponsel atau komputer.</p></article>
+                    <article class="step"><span class="step-number">02</span><h3>Buat profil kesehatan</h3><p>Tambahkan anggota keluarga yang ingin Anda dampingi dan rawat.</p><a class="step-action" href="#profil">Tambah profil <span aria-hidden="true">→</span></a></article>
+                    <article class="step"><span class="step-number">03</span><h3>Atur jadwal obat</h3><p>Masukkan waktu, dosis, dan catatan pengingat obat harian.</p><a class="step-action" href="#jadwal-obat">Atur jadwal <span aria-hidden="true">→</span></a></article>
+                    <article class="step"><span class="step-number">04</span><h3>Simpan riwayat medis</h3><p>Unggah foto resep atau hasil pemeriksaan agar tersimpan rapi.</p><a class="step-action" href="#riwayat-medis">Simpan dokumen <span aria-hidden="true">→</span></a></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-white" id="daftar">
+            <div class="shell register-layout">
+                <div class="register-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Mulai bersama keluarga</div>
+                    <h2>Buat akun keluarga RuangRaga</h2>
+                    <p>Siapkan ruang bersama untuk mengatur perawatan orang-orang tersayang. Isi data pengelola dan keluarga untuk memulai.</p>
+                    <ul class="register-points">
+                        <li><span class="check" aria-hidden="true">✓</span><span>Satu akun untuk mengelola kebutuhan keluarga.</span></li>
+                        <li><span class="check" aria-hidden="true">✓</span><span>Catatan kesehatan dan pengingat tersusun rapi.</span></li>
+                        <li><span class="check" aria-hidden="true">✓</span><span>Bisa diakses lewat browser ponsel atau komputer.</span></li>
+                    </ul>
+                </div>
+
+                <form class="register-card" id="registration-form" method="post">
+                    <div class="register-card-head">
+                        <h3>Daftar akun keluarga</h3>
+                        <p>Lengkapi informasi pengelola dan akun.</p>
+                    </div>
+                    <div class="register-fields">
+                        <label class="register-field" for="register-name">
+                            Nama lengkap pengelola
+                            <input id="register-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+                        </label>
+                        <label class="register-field" for="register-family">
+                            Nama keluarga
+                            <input id="register-family" name="family" type="text" autocomplete="organization" maxlength="80" required>
+                        </label>
+                        <label class="register-field register-field-full" for="register-email">
+                            Email
+                            <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        </label>
+                        <label class="register-field" for="register-password">
+                            Kata sandi
+                            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <small>Minimal 8 karakter.</small>
+                        </label>
+                        <label class="register-field" for="register-password-confirm">
+                            Ulangi kata sandi
+                            <input id="register-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                        </label>
+                    </div>
+                    <button class="button register-submit" type="submit">Periksa formulir <span aria-hidden="true">→</span></button>
+                    <p class="register-status" id="registration-status" role="status" aria-live="polite" hidden></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="section" id="profil">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Perawatan untuk orang tersayang</div>
+                    <h2>Buat profil kesehatan keluarga</h2>
+                    <p>Tambahkan anggota keluarga yang ingin Anda dampingi.</p>
+                </div>
+
+                <div class="profile-layout">
+                    <form class="register-card profile-form" id="profile-form" method="post">
+                        <div class="register-card-head">
+                            <h3>Tambah anggota keluarga</h3>
+                            <p>Isi informasi dasar profil kesehatan.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="member-name">
+                                Nama anggota keluarga
+                                <input id="member-name" name="memberName" type="text" maxlength="80" autocomplete="off" required>
+                            </label>
+                            <label class="register-field" for="member-relationship">
+                                Hubungan keluarga
+                                <select id="member-relationship" name="relationship" required>
+                                    <option value="">Pilih hubungan</option>
+                                    <option value="Ibu">Ibu</option>
+                                    <option value="Ayah">Ayah</option>
+                                    <option value="Pasangan">Pasangan</option>
+                                    <option value="Anak">Anak</option>
+                                    <option value="Saudara">Saudara</option>
+                                    <option value="Kerabat">Kerabat</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="member-birthdate">
+                                Tanggal lahir <span class="field-optional">(opsional)</span>
+                                <input id="member-birthdate" name="birthdate" type="date" autocomplete="off">
+                            </label>
+                            <label class="register-field" for="member-blood-type">
+                                Golongan darah <span class="field-optional">(opsional)</span>
+                                <select id="member-blood-type" name="bloodType">
+                                    <option value="">Belum diketahui</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </label>
+                            <label class="register-field register-field-full" for="member-allergies">
+                                Alergi atau catatan penting <span class="field-optional">(opsional)</span>
+                                <textarea id="member-allergies" name="allergies" rows="3" maxlength="240" placeholder="Contoh: alergi obat tertentu"></textarea>
+                            </label>
+                        </div>
+                        <p class="profile-disclaimer">Profil hanya tersedia selama halaman ini terbuka dan akan hilang saat halaman dimuat ulang.</p>
+                        <button class="button register-submit" type="submit" disabled>Tambah profil <span aria-hidden="true">+</span></button>
+                        <p class="register-status" id="profile-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="profile-list-panel">
+                        <div class="profile-list-head">
+                            <h3>Anggota keluarga</h3>
+                            <span id="profile-count">0 profil</span>
+                        </div>
+                        <p class="profile-empty" id="profile-empty">Belum ada anggota keluarga. Profil yang ditambahkan akan muncul di sini.</p>
+                        <div class="profile-list" id="profile-list" aria-live="polite" aria-relevant="additions removals"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-white" id="jadwal-obat">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Pengingat harian</div>
+                    <h2>Atur jadwal obat</h2>
+                    <p>Masukkan waktu, dosis, dan catatan agar jadwal obat keluarga lebih mudah diikuti.</p>
+                </div>
+
+                <div class="medication-layout">
+                    <form class="register-card medication-form" id="medication-form" method="post">
+                        <div class="register-card-head">
+                            <h3>Tambah jadwal obat</h3>
+                            <p>Jadwal akan berulang setiap hari.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="medication-name">
+                                Nama obat
+                                <input id="medication-name" name="medicationName" type="text" maxlength="80" autocomplete="off" required>
+                            </label>
+                            <label class="register-field" for="medication-member">
+                                Untuk anggota keluarga <span class="field-optional">(opsional)</span>
+                                <select id="medication-member" name="member">
+                                    <option value="">Belum pilih profil</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="medication-time">
+                                Waktu minum
+                                <input id="medication-time" name="time" type="time" required>
+                            </label>
+                            <label class="register-field" for="medication-dose">
+                                Dosis sesuai resep
+                                <input id="medication-dose" name="dose" type="text" maxlength="80" placeholder="Contoh: 1 tablet" required>
+                            </label>
+                            <label class="register-field register-field-full" for="medication-note">
+                                Catatan pengingat <span class="field-optional">(opsional)</span>
+                                <textarea id="medication-note" name="note" rows="3" maxlength="240" placeholder="Contoh: diminum sesudah makan"></textarea>
+                            </label>
+                        </div>
+                        <p class="medication-disclaimer">Pengingat aktif selama halaman ini terbuka; tidak ada notifikasi jika browser ditutup. Ikuti dosis dari tenaga kesehatan.</p>
+                        <button class="button register-submit" type="submit" disabled>Tambah jadwal <span aria-hidden="true">+</span></button>
+                        <p class="register-status" id="medication-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="medication-list-panel">
+                        <div class="medication-list-head">
+                            <h3>Jadwal harian</h3>
+                            <span id="medication-count">0 jadwal</span>
+                        </div>
+                        <div class="medication-reminders" id="medication-reminders" role="status" aria-live="polite" hidden></div>
+                        <p class="medication-empty" id="medication-empty">Belum ada jadwal obat. Jadwal yang ditambahkan akan muncul di sini.</p>
+                        <div class="medication-list" id="medication-list" aria-live="polite" aria-relevant="additions removals"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="riwayat-medis">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Arsip kesehatan keluarga</div>
+                    <h2>Simpan riwayat medis</h2>
+                    <p>Tambahkan foto resep atau hasil pemeriksaan agar dokumen keluarga tersusun di satu tempat.</p>
+                </div>
+
+                <div class="medical-layout">
+                    <form class="register-card medical-form" id="medical-form" method="post">
+                        <div class="register-card-head">
+                            <h3>Tambah dokumen medis</h3>
+                            <p>Pilih foto, lalu lengkapi keterangan dokumen.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="medical-files">
+                                Foto dokumen
+                                <input id="medical-files" name="files" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple required>
+                                <small>JPG, PNG, atau WEBP · maksimal 5 foto, 5 MB per foto.</small>
+                            </label>
+                            <label class="register-field" for="medical-type">
+                                Jenis dokumen
+                                <select id="medical-type" name="documentType" required>
+                                    <option value="Resep obat">Resep obat</option>
+                                    <option value="Hasil pemeriksaan">Hasil pemeriksaan</option>
+                                    <option value="Dokumen medis lainnya">Dokumen medis lainnya</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="medical-member">
+                                Untuk anggota keluarga <span class="field-optional">(opsional)</span>
+                                <select id="medical-member" name="member">
+                                    <option value="">Belum pilih profil</option>
+                                </select>
+                            </label>
+                            <label class="register-field register-field-full" for="medical-note">
+                                Catatan <span class="field-optional">(opsional)</span>
+                                <textarea id="medical-note" name="note" rows="3" maxlength="240" placeholder="Contoh: pemeriksaan rutin bulan ini"></textarea>
+                            </label>
+                        </div>
+                        <p class="medical-file-summary" id="medical-file-summary" aria-live="polite"></p>
+                        <p class="medical-disclaimer">Foto hanya ditampilkan di browser ini dan tidak dikirim ke server. File akan hilang saat halaman dimuat ulang.</p>
+                        <button class="button register-submit" type="submit" disabled>Simpan dokumen <span aria-hidden="true">+</span></button>
+                        <p class="register-status" id="medical-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="medical-list-panel">
+                        <div class="medical-list-head">
+                            <h3>Dokumen tersimpan</h3>
+                            <span id="medical-count">0 dokumen</span>
+                        </div>
+                        <p class="medical-empty" id="medical-empty">Belum ada dokumen. Foto yang ditambahkan akan muncul di sini.</p>
+                        <div class="medical-list" id="medical-list" aria-live="polite" aria-relevant="additions removals"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-white" id="emergency-qr">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Akses informasi darurat</div>
+                    <h2>Buat Emergency QR</h2>
+                    <p>Masukkan informasi ringkas yang perlu diketahui tenaga medis dalam keadaan darurat. QR dibuat langsung di browser.</p>
+                </div>
+
+                <div class="emergency-qr-layout">
+                    <form class="register-card emergency-qr-form" id="emergency-qr-form" method="post">
+                        <div class="register-card-head">
+                            <h3>Informasi kesehatan penting</h3>
+                            <p>Isi data seperlunya. Data tidak disimpan setelah halaman ditutup.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="emergency-qr-name">
+                                Nama lengkap
+                                <input id="emergency-qr-name" name="name" type="text" maxlength="80" autocomplete="off" required>
+                            </label>
+                            <label class="register-field" for="emergency-qr-blood">
+                                Golongan darah <span class="field-optional">(opsional)</span>
+                                <select id="emergency-qr-blood" name="bloodType">
+                                    <option value="">Belum diketahui</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="emergency-qr-contact">
+                                Telepon kontak darurat <span class="field-optional">(opsional)</span>
+                                <input id="emergency-qr-contact" name="contact" type="tel" maxlength="30" placeholder="Contoh: 0812 3456 7890" autocomplete="off">
+                            </label>
+                            <label class="register-field register-field-full" for="emergency-qr-allergies">
+                                Alergi atau catatan penting <span class="field-optional">(opsional)</span>
+                                <textarea id="emergency-qr-allergies" name="allergies" rows="3" maxlength="240" placeholder="Contoh: penisilin"></textarea>
+                            </label>
+                        </div>
+                        <label class="qr-consent" for="emergency-qr-consent">
+                            <input id="emergency-qr-consent" name="consent" type="checkbox" required>
+                            <span>Saya memahami siapa pun yang memindai QR ini dapat membaca informasi di dalamnya.</span>
+                        </label>
+                        <p class="emergency-qr-disclaimer">QR dibuat di browser dan tidak dikirim atau disimpan oleh situs ini. Siapa pun yang memindai QR dapat membaca informasinya. Simpan dan bagikan QR dengan hati-hati.</p>
+                        <button class="button register-submit" type="submit">Buat QR lokal <span aria-hidden="true">→</span></button>
+                        <p class="register-status" id="emergency-qr-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="emergency-qr-result" id="emergency-qr-result" hidden>
+                        <div class="emergency-qr-result-head">
+                            <div>
+                                <h3>QR darurat Anda</h3>
+                                <p>Pindai untuk melihat teks informasi berikut.</p>
+                            </div>
+                            <span class="qr-local-badge">Lokal</span>
+                        </div>
+                        <div class="emergency-qr-code">
+                            <canvas id="emergency-qr-canvas" role="img" aria-label="Kode QR darurat"></canvas>
+                        </div>
+                        <p class="emergency-qr-size" id="emergency-qr-size"></p>
+                        <pre class="emergency-qr-payload" id="emergency-qr-payload"></pre>
+                        <button class="button emergency-qr-download" id="emergency-qr-download" type="button" disabled>Unduh PNG</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-white" id="manfaat">
+            <div class="shell benefits">
+                <div class="benefit-art" aria-hidden="true">
+                    <div class="care-quote">
+                        <span class="quote-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <p>“Aku jadi lebih tenang. Semua catatan Ibu ada di satu tempat.”</p>
+                        <small>— Rani, pendamping keluarga</small>
+                    </div>
+                </div>
+                <div class="benefit-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Lebih dari sekadar catatan</div>
+                    <h2>Waktu untuk peduli, bukan sibuk mencari.</h2>
+                    <p>Dari jadwal obat hingga dokumen medis, hal-hal penting jadi lebih terstruktur. Anda bisa lebih hadir mendampingi orang tersayang.</p>
+                    <ul class="check-list">
+                        <li><span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Fungsional:</strong> pengingat obat, arsip medis digital, dan akses cepat ke informasi penting.</span></li>
+                        <li><span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Emosional:</strong> lebih tenang menghadapi keadaan darurat dan bebas stres dari berkas berantakan.</span></li>
+                        <li><span class="check"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.2 3.2L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Sosial:</strong> pencatatan yang rapi memudahkan keluarga berdiskusi dengan tenaga medis.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Dampak yang berarti</div>
+                    <h2>Perawatan lebih baik, untuk semua.</h2>
+                    <p>Kebiasaan kecil yang tertata dapat membawa dampak baik bagi keluarga dan lingkungan.</p>
+                </div>
+                <div class="impact-grid">
+                    <article class="impact-card"><span aria-hidden="true">💚</span><h3>Dukung kesehatan lansia</h3><p>Pengingat membantu keluarga menjaga rutinitas obat dan mengurangi risiko kelalaian.</p></article>
+                    <article class="impact-card"><span aria-hidden="true">🫶</span><h3>Kurangi beban keluarga</h3><p>Informasi yang mudah ditemukan membantu keluarga lebih siap dan menghindari kepanikan.</p></article>
+                    <article class="impact-card"><span aria-hidden="true">🌱</span><h3>Lebih sedikit kertas</h3><p>Arsip medis digital membantu mengurangi tumpukan dokumen fisik di rumah.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="pitch">
+            <div class="shell pitch-box">
+                <div class="pitch-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> RuangRaga</div>
+                    <h2>Platform web untuk merawat lebih teratur, memberi ketenangan, dan menyiapkan akses informasi saat dibutuhkan.</h2>
+                </div>
+                <a class="button pitch-button" href="#daftar">Daftar akun keluarga <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>RuangRaga</a>
+            <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
+            <div class="footer-links"><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a><a href="#daftar">Daftar</a><a href="#profil">Profil</a><a href="#jadwal-obat">Jadwal obat</a><a href="#riwayat-medis">Riwayat medis</a><a href="#emergency-qr">Emergency QR</a><a href="#manfaat">Manfaat</a></div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+    <script src="emergency-qr.js" defer></script>
+</body>
+</html>
