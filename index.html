@@ -4,22 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f8f8f4">
-    <meta name="description" content="RuangRaga membantu keluarga mengelola jadwal obat, rekam medis, dan akses darurat lansia dalam satu platform web.">
-    <title>RuangRaga — Merawat lebih teratur, hati lebih tenang</title>
+    <meta name="description" content="Personal Health Care (PHC) membantu keluarga mengelola jadwal obat, rekam medis, dan akses darurat lansia dalam satu platform web.">
+    <title>Personal Health Care (PHC) — Merawat lebih teratur, hati lebih tenang</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="topbar">
         <nav class="nav shell" aria-label="Navigasi utama">
-            <a class="brand" href="#beranda" aria-label="RuangRaga, beranda">
+            <a class="brand" href="#beranda" aria-label="Personal Health Care (PHC), beranda">
                 <span class="brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                RuangRaga
+                PHC
             </a>
             <div class="nav-links" id="nav-links">
                 <a href="#fitur">Fitur</a>
                 <a href="#cara-kerja">Cara kerja</a>
+                <a href="#langganan">Langganan</a>
                 <a href="#daftar">Daftar keluarga</a>
                 <a href="#profil">Profil kesehatan</a>
                 <a href="#jadwal-obat">Jadwal obat</a>
@@ -138,11 +139,32 @@
             </div>
         </section>
 
+        <section class="section section-white" id="langganan">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Paket langganan</div>
+                    <h2>Hingga 6 akun, satu paket keluarga.</h2>
+                </div>
+                <article class="subscription-card">
+                    <div class="subscription-details">
+                        <ul class="subscription-features">
+                            <li><span class="check" aria-hidden="true">✓</span> Profil dan catatan keluarga</li>
+                            <li><span class="check" aria-hidden="true">✓</span> Jadwal obat dan Emergency QR</li>
+                        </ul>
+                    </div>
+                    <div class="subscription-price">
+                        <p class="subscription-amount"><strong>Rp29.000</strong><span>/ bulan</span></p>
+                        <a class="button subscription-button" href="#daftar">Daftar akun keluarga <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section class="section section-white" id="daftar">
             <div class="shell register-layout">
                 <div class="register-copy">
                     <div class="eyebrow"><span class="eyebrow-dot"></span> Mulai bersama keluarga</div>
-                    <h2>Buat akun keluarga RuangRaga</h2>
+                    <h2>Buat akun keluarga PHC</h2>
                     <p>Siapkan ruang bersama untuk mengatur perawatan orang-orang tersayang. Isi data pengelola dan keluarga untuk memulai.</p>
                     <ul class="register-points">
                         <li><span class="check" aria-hidden="true">✓</span><span>Satu akun untuk mengelola kebutuhan keluarga.</span></li>
@@ -239,7 +261,6 @@
                                 <textarea id="member-allergies" name="allergies" rows="3" maxlength="240" placeholder="Contoh: alergi obat tertentu"></textarea>
                             </label>
                         </div>
-                        <p class="profile-disclaimer">Profil hanya tersedia selama halaman ini terbuka dan akan hilang saat halaman dimuat ulang.</p>
                         <button class="button register-submit" type="submit" disabled>Tambah profil <span aria-hidden="true">+</span></button>
                         <p class="register-status" id="profile-status" role="status" aria-live="polite" hidden></p>
                     </form>
@@ -294,7 +315,6 @@
                                 <textarea id="medication-note" name="note" rows="3" maxlength="240" placeholder="Contoh: diminum sesudah makan"></textarea>
                             </label>
                         </div>
-                        <p class="medication-disclaimer">Pengingat aktif selama halaman ini terbuka; tidak ada notifikasi jika browser ditutup. Ikuti dosis dari tenaga kesehatan.</p>
                         <button class="button register-submit" type="submit" disabled>Tambah jadwal <span aria-hidden="true">+</span></button>
                         <p class="register-status" id="medication-status" role="status" aria-live="polite" hidden></p>
                     </form>
@@ -352,7 +372,6 @@
                             </label>
                         </div>
                         <p class="medical-file-summary" id="medical-file-summary" aria-live="polite"></p>
-                        <p class="medical-disclaimer">Foto hanya ditampilkan di browser ini dan tidak dikirim ke server. File akan hilang saat halaman dimuat ulang.</p>
                         <button class="button register-submit" type="submit" disabled>Simpan dokumen <span aria-hidden="true">+</span></button>
                         <p class="register-status" id="medical-status" role="status" aria-live="polite" hidden></p>
                     </form>
@@ -415,7 +434,6 @@
                             <input id="emergency-qr-consent" name="consent" type="checkbox" required>
                             <span>Saya memahami siapa pun yang memindai QR ini dapat membaca informasi di dalamnya.</span>
                         </label>
-                        <p class="emergency-qr-disclaimer">QR dibuat di browser dan tidak dikirim atau disimpan oleh situs ini. Siapa pun yang memindai QR dapat membaca informasinya. Simpan dan bagikan QR dengan hati-hati.</p>
                         <button class="button register-submit" type="submit">Buat QR lokal <span aria-hidden="true">→</span></button>
                         <p class="register-status" id="emergency-qr-status" role="status" aria-live="polite" hidden></p>
                     </form>
@@ -479,7 +497,7 @@
         <section class="pitch">
             <div class="shell pitch-box">
                 <div class="pitch-copy">
-                    <div class="eyebrow"><span class="eyebrow-dot"></span> RuangRaga</div>
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Personal Health Care</div>
                     <h2>Platform web untuk merawat lebih teratur, memberi ketenangan, dan menyiapkan akses informasi saat dibutuhkan.</h2>
                 </div>
                 <a class="button pitch-button" href="#daftar">Daftar akun keluarga <span aria-hidden="true">→</span></a>
@@ -489,9 +507,9 @@
 
     <footer>
         <div class="shell footer-inner">
-            <a class="brand footer-brand" href="#beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>RuangRaga</a>
+            <a class="brand footer-brand" href="#beranda" aria-label="Personal Health Care (PHC), beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PHC</a>
             <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
-            <div class="footer-links"><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a><a href="#daftar">Daftar</a><a href="#profil">Profil</a><a href="#jadwal-obat">Jadwal obat</a><a href="#riwayat-medis">Riwayat medis</a><a href="#emergency-qr">Emergency QR</a><a href="#manfaat">Manfaat</a></div>
+            <div class="footer-links"><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara kerja</a><a href="#langganan">Langganan</a><a href="#daftar">Daftar</a><a href="#profil">Profil</a><a href="#jadwal-obat">Jadwal obat</a><a href="#riwayat-medis">Riwayat medis</a><a href="#emergency-qr">Emergency QR</a><a href="#manfaat">Manfaat</a></div>
         </div>
     </footer>
     <script src="script.js" defer></script>

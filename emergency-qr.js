@@ -326,7 +326,7 @@
 
         const cleanText = (value) => value.trim().replace(/\s+/g, " ");
         const details = [
-            "RuangRaga Emergency",
+            "PHC Emergency",
             `Nama: ${cleanText(nameInput.value)}`
         ];
         if (bloodInput.value) {
@@ -386,7 +386,7 @@
 
     downloadButton.addEventListener("click", () => {
         const link = document.createElement("a");
-        link.download = "ruangraga-emergency-qr.png";
+        link.download = "phc-emergency-qr.png";
         link.href = canvas.toDataURL("image/png");
         document.body.append(link);
         link.click();
