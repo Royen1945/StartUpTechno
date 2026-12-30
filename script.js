@@ -1175,4 +1175,48 @@
     refreshConsultMembers();
     refreshImmunizationMembers();
 
+    const navLinksEl = document.querySelector("#nav-links");
+    const navShellEl = document.querySelector(".nav.shell");
+    if (navLinksEl && navShellEl && !document.querySelector(".nav-collapse-toggle")) {
+        const navToggle = document.createElement("button");
+        navToggle.type = "button";
+        navToggle.className = "nav-collapse-toggle";
+        navToggle.setAttribute("aria-controls", "nav-links");
+        navToggle.setAttribute("aria-label", "Sembunyikan daftar navigasi");
+        navToggle.setAttribute("aria-expanded", "true");
+        navToggle.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        navLinksEl.insertAdjacentElement("afterend", navToggle);
+
+        const setCollapsed = (collapsed) => {
+            navLinksEl.classList.toggle("is-collapsed", collapsed);
+            navToggle.setAttribute("aria-expanded", String(!collapsed));
+            navToggle.setAttribute("aria-label", collapsed ? "Tampilkan daftar navigasi" : "Sembunyikan daftar navigasi");
+        };
+
+        setCollapsed(window.matchMedia("(max-width: 850px)").matches);
+
+        navToggle.addEventListener("click", () => {
+            setCollapsed(!navLinksEl.classList.contains("is-collapsed"));
+        });
+    }
+
+    const revealTargets = document.querySelectorAll(".feature-grid, .steps-grid, .impact-grid, .article-grid, .telemedicine-info, .pharmacy-layout, .medicine-search-layout, .immunization-layout, .emergency-qr-layout, .profile-layout, .medication-layout, .medical-layout");
+    if (revealTargets.length > 0) {
+        revealTargets.forEach((el) => el.classList.add("reveal"));
+        document.body.classList.add("js-ready");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -48px 0px" });
+            revealTargets.forEach((el) => observer.observe(el));
+        } else {
+            revealTargets.forEach((el) => el.classList.add("is-visible"));
+        }
+    }
+
 })();
