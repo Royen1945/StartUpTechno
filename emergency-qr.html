@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="Buat Emergency QR di Personal Health Care (PHC) - Kode QR darurat untuk informasi kesehatan penting.">
+    <title>Emergency QR | Personal Health Care (PHC)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z' stroke='%23176b5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Personal Health Care (PHC), beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                PHC
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="fitur.html">Fitur</a>
+                <a href="cari-obat.html">Cari Obat</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="konsultasi.html">Konsultasi Dokter</a>
+                <a href="apotek.html">Apotek Terdekat</a>
+                <a href="langganan.html">Langganan</a>
+                <a href="daftar.html">Daftar Keluarga</a>
+                <a href="profil.html">Profil Kesehatan</a>
+                <a href="jadwal-obat.html">Jadwal Obat</a>
+                <a href="riwayat-medis.html">Riwayat Medis</a>
+                <a href="emergency-qr.html" class="active">Emergency QR</a>
+                <a href="imunisasi.html">Jadwal Imunisasi</a>
+                <a href="artikel.html">Artikel Kesehatan</a>
+                <a href="manfaat.html">Manfaat</a>
+            </div>
+            <a class="nav-cta" href="daftar.html">Daftar Akun <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section section-white" id="emergency-qr">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Akses informasi darurat</div>
+                    <h2>Buat Emergency QR</h2>
+                    <p>Masukkan informasi ringkas yang perlu diketahui tenaga medis dalam keadaan darurat. QR dibuat langsung di browser.</p>
+                </div>
+
+                <div class="emergency-qr-layout">
+                    <form class="register-card emergency-qr-form" id="emergency-qr-form">
+                        <div class="register-card-head">
+                            <h3>Informasi kesehatan penting</h3>
+                            <p>Isi data seperlunya. Data tidak disimpan setelah halaman ditutup.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="emergency-qr-name">
+                                Nama lengkap
+                                <input id="emergency-qr-name" name="name" type="text" maxlength="80" autocomplete="off" required>
+                            </label>
+                            <label class="register-field" for="emergency-qr-blood">
+                                Golongan darah <span class="field-optional">(opsional)</span>
+                                <select id="emergency-qr-blood" name="bloodType">
+                                    <option value="">Belum diketahui</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="emergency-qr-contact">
+                                Telepon kontak darurat <span class="field-optional">(opsional)</span>
+                                <input id="emergency-qr-contact" name="contact" type="tel" maxlength="30" placeholder="Contoh: 0812 3456 7890" autocomplete="off">
+                            </label>
+                            <label class="register-field register-field-full" for="emergency-qr-allergies">
+                                Alergi atau catatan penting <span class="field-optional">(opsional)</span>
+                                <textarea id="emergency-qr-allergies" name="allergies" rows="3" maxlength="240" placeholder="Contoh: penisilin"></textarea>
+                            </label>
+                        </div>
+                        <label class="qr-consent" for="emergency-qr-consent">
+                            <input id="emergency-qr-consent" name="consent" type="checkbox" required>
+                            <span>Saya memahami siapa pun yang memindai QR ini dapat membaca informasi di dalamnya.</span>
+                        </label>
+                        <button class="button register-submit" type="submit">Buat QR lokal <span aria-hidden="true">→</span></button>
+                        <p class="register-status" id="emergency-qr-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="emergency-qr-result" id="emergency-qr-result" hidden>
+                        <div class="emergency-qr-result-head">
+                            <div>
+                                <h3>QR darurat Anda</h3>
+                                <p>Pindai untuk melihat teks informasi berikut.</p>
+                            </div>
+                            <span class="qr-local-badge">Lokal</span>
+                        </div>
+                        <div class="emergency-qr-code">
+                            <canvas id="emergency-qr-canvas" role="img" aria-label="Kode QR darurat"></canvas>
+                        </div>
+                        <p class="emergency-qr-size" id="emergency-qr-size"></p>
+                        <pre class="emergency-qr-payload" id="emergency-qr-payload"></pre>
+                        <button class="button emergency-qr-download" id="emergency-qr-download" type="button" disabled>Unduh PNG</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="Personal Health Care (PHC), beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PHC</a>
+            <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
+            <div class="footer-links"><a href="emergency-qr.html" class="active">Emergency QR</a><a href="fitur.html">Fitur</a><a href="cari-obat.html">Cari Obat</a><a href="konsultasi.html">Konsultasi</a><a href="apotek.html">Apotek</a><a href="jadwal-obat.html">Jadwal Obat</a><a href="imunisasi.html">Imunisasi</a><a href="artikel.html">Artikel</a><a href="manfaat.html">Manfaat</a><a href="langganan.html">Langganan</a><a href="daftar.html">Daftar</a></div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+    <script src="emergency-qr-vendor.js" defer></script>
+    <script src="emergency-qr.js" defer></script>
+</body>
+</html>

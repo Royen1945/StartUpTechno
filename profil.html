@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="Buat profil kesehatan keluarga di Personal Health Care (PHC) - Tambahkan anggota keluarga dan catatan kesehatan mereka.">
+    <title>Profil Kesehatan | Personal Health Care (PHC)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z' stroke='%23176b5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Personal Health Care (PHC), beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                PHC
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="fitur.html">Fitur</a>
+                <a href="cari-obat.html">Cari Obat</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="konsultasi.html">Konsultasi Dokter</a>
+                <a href="apotek.html">Apotek Terdekat</a>
+                <a href="langganan.html">Langganan</a>
+                <a href="daftar.html">Daftar Keluarga</a>
+                <a href="profil.html" class="active">Profil Kesehatan</a>
+                <a href="jadwal-obat.html">Jadwal Obat</a>
+                <a href="riwayat-medis.html">Riwayat Medis</a>
+                <a href="emergency-qr.html">Emergency QR</a>
+                <a href="imunisasi.html">Jadwal Imunisasi</a>
+                <a href="artikel.html">Artikel Kesehatan</a>
+                <a href="manfaat.html">Manfaat</a>
+            </div>
+            <a class="nav-cta" href="daftar.html">Daftar Akun <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section" id="profil">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Perawatan untuk orang tersayang</div>
+                    <h2>Buat profil kesehatan keluarga</h2>
+                    <p>Tambahkan anggota keluarga yang ingin Anda dampingi.</p>
+                </div>
+
+                <div class="profile-layout">
+                    <form class="register-card profile-form" id="profile-form">
+                        <div class="register-card-head">
+                            <h3>Tambah anggota keluarga</h3>
+                            <p>Isi informasi dasar profil kesehatan.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="member-name">
+                                Nama anggota keluarga
+                                <input id="member-name" name="memberName" type="text" maxlength="80" autocomplete="off" required>
+                            </label>
+                            <label class="register-field" for="member-relationship">
+                                Hubungan keluarga
+                                <select id="member-relationship" name="relationship" required>
+                                    <option value="">Pilih hubungan</option>
+                                    <option value="Ibu">Ibu</option>
+                                    <option value="Ayah">Ayah</option>
+                                    <option value="Pasangan">Pasangan</option>
+                                    <option value="Anak">Anak</option>
+                                    <option value="Saudara">Saudara</option>
+                                    <option value="Kerabat">Kerabat</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="member-birthdate">
+                                Tanggal lahir <span class="field-optional">(opsional)</span>
+                                <input id="member-birthdate" name="birthdate" type="date" autocomplete="off">
+                            </label>
+                            <label class="register-field" for="member-blood-type">
+                                Golongan darah <span class="field-optional">(opsional)</span>
+                                <select id="member-blood-type" name="bloodType">
+                                    <option value="">Belum diketahui</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </label>
+                            <label class="register-field register-field-full" for="member-allergies">
+                                Alergi atau catatan penting <span class="field-optional">(opsional)</span>
+                                <textarea id="member-allergies" name="allergies" rows="3" maxlength="240" placeholder="Contoh: alergi obat tertentu"></textarea>
+                            </label>
+                        </div>
+                        <button class="button register-submit" type="submit" disabled>Tambah profil <span aria-hidden="true">+</span></button>
+                        <p class="register-status" id="profile-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="profile-list-panel">
+                        <div class="profile-list-head">
+                            <h3>Anggota keluarga</h3>
+                            <span id="profile-count">0 profil</span>
+                        </div>
+                        <p class="profile-empty" id="profile-empty">Belum ada anggota keluarga. Profil yang ditambahkan akan muncul di sini.</p>
+                        <div class="profile-list" id="profile-list" aria-live="polite" aria-relevant="additions removals"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="Personal Health Care (PHC), beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PHC</a>
+            <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
+            <div class="footer-links"><a href="profil.html" class="active">Profil</a><a href="fitur.html">Fitur</a><a href="cari-obat.html">Cari Obat</a><a href="konsultasi.html">Konsultasi</a><a href="apotek.html">Apotek</a><a href="jadwal-obat.html">Jadwal Obat</a><a href="emergency-qr.html">Emergency QR</a><a href="imunisasi.html">Imunisasi</a><a href="artikel.html">Artikel</a><a href="manfaat.html">Manfaat</a><a href="langganan.html">Langganan</a><a href="daftar.html">Daftar</a></div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>

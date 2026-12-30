@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="Atur jadwal obat harian di Personal Health Care (PHC) - Pengingat minum obat untuk seluruh anggota keluarga.">
+    <title>Jadwal Obat | Personal Health Care (PHC)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z' stroke='%23176b5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Personal Health Care (PHC), beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                PHC
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="fitur.html">Fitur</a>
+                <a href="cari-obat.html">Cari Obat</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="konsultasi.html">Konsultasi Dokter</a>
+                <a href="apotek.html">Apotek Terdekat</a>
+                <a href="langganan.html">Langganan</a>
+                <a href="daftar.html">Daftar Keluarga</a>
+                <a href="profil.html">Profil Kesehatan</a>
+                <a href="jadwal-obat.html" class="active">Jadwal Obat</a>
+                <a href="riwayat-medis.html">Riwayat Medis</a>
+                <a href="emergency-qr.html">Emergency QR</a>
+                <a href="imunisasi.html">Jadwal Imunisasi</a>
+                <a href="artikel.html">Artikel Kesehatan</a>
+                <a href="manfaat.html">Manfaat</a>
+            </div>
+            <a class="nav-cta" href="daftar.html">Daftar Akun <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section section-white" id="jadwal-obat">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Pengingat harian</div>
+                    <h2>Atur jadwal obat</h2>
+                    <p>Masukkan waktu, dosis, dan catatan agar jadwal obat keluarga lebih mudah diikuti.</p>
+                </div>
+
+                <div class="medication-layout">
+                    <form class="register-card medication-form" id="medication-form">
+                        <div class="register-card-head">
+                            <h3>Tambah jadwal obat</h3>
+                            <p>Jadwal akan berulang setiap hari.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="medication-name">
+                                Nama obat
+                                <input id="medication-name" name="medicationName" type="text" maxlength="80" autocomplete="off" required>
+                            </label>
+                            <label class="register-field" for="medication-member">
+                                Untuk anggota keluarga <span class="field-optional">(opsional)</span>
+                                <select id="medication-member" name="member">
+                                    <option value="">Belum pilih profil</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="medication-time">
+                                Waktu minum
+                                <input id="medication-time" name="time" type="time" required>
+                            </label>
+                            <label class="register-field" for="medication-dose">
+                                Dosis sesuai resep
+                                <input id="medication-dose" name="dose" type="text" maxlength="80" placeholder="Contoh: 1 tablet" required>
+                            </label>
+                            <label class="register-field register-field-full" for="medication-note">
+                                Catatan pengingat <span class="field-optional">(opsional)</span>
+                                <textarea id="medication-note" name="note" rows="3" maxlength="240" placeholder="Contoh: diminum sesudah makan"></textarea>
+                            </label>
+                        </div>
+                        <button class="button register-submit" type="submit" disabled>Tambah jadwal <span aria-hidden="true">+</span></button>
+                        <p class="register-status" id="medication-status" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="medication-list-panel">
+                        <div class="medication-list-head">
+                            <h3>Jadwal harian</h3>
+                            <span id="medication-count">0 jadwal</span>
+                        </div>
+                        <div class="medication-reminders" id="medication-reminders" role="status" aria-live="polite" hidden></div>
+                        <p class="medication-empty" id="medication-empty">Belum ada jadwal obat. Jadwal yang ditambahkan akan muncul di sini.</p>
+                        <div class="medication-list" id="medication-list" aria-live="polite" aria-relevant="additions removals"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="Personal Health Care (PHC), beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PHC</a>
+            <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
+            <div class="footer-links"><a href="jadwal-obat.html" class="active">Jadwal Obat</a><a href="fitur.html">Fitur</a><a href="cari-obat.html">Cari Obat</a><a href="konsultasi.html">Konsultasi</a><a href="apotek.html">Apotek</a><a href="emergency-qr.html">Emergency QR</a><a href="imunisasi.html">Imunisasi</a><a href="artikel.html">Artikel</a><a href="manfaat.html">Manfaat</a><a href="langganan.html">Langganan</a><a href="daftar.html">Daftar</a></div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>

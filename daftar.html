@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="Daftar akun keluarga di Personal Health Care (PHC) - Buat akun untuk mengelola kesehatan keluarga.">
+    <title>Daftar Keluarga | Personal Health Care (PHC)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z' stroke='%23176b5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Personal Health Care (PHC), beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                PHC
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="fitur.html">Fitur</a>
+                <a href="cari-obat.html">Cari Obat</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="konsultasi.html">Konsultasi Dokter</a>
+                <a href="apotek.html">Apotek Terdekat</a>
+                <a href="langganan.html">Langganan</a>
+                <a href="daftar.html" class="active">Daftar Keluarga</a>
+                <a href="profil.html">Profil Kesehatan</a>
+                <a href="jadwal-obat.html">Jadwal Obat</a>
+                <a href="riwayat-medis.html">Riwayat Medis</a>
+                <a href="emergency-qr.html">Emergency QR</a>
+                <a href="imunisasi.html">Jadwal Imunisasi</a>
+                <a href="artikel.html">Artikel Kesehatan</a>
+                <a href="manfaat.html">Manfaat</a>
+            </div>
+            <a class="nav-cta" href="daftar.html">Daftar Akun <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section section-white" id="daftar">
+            <div class="shell register-layout">
+                <div class="register-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Mulai bersama keluarga</div>
+                    <h2>Buat akun keluarga PHC</h2>
+                    <p>Siapkan ruang bersama untuk mengatur perawatan orang-orang tersayang. Isi data pengelola dan keluarga untuk memulai.</p>
+                    <ul class="register-points">
+                        <li><span class="check" aria-hidden="true">✓</span><span>Satu akun untuk mengelola kebutuhan keluarga.</span></li>
+                        <li><span class="check" aria-hidden="true">✓</span><span>Catatan kesehatan dan pengingat tersusun rapi.</span></li>
+                        <li><span class="check" aria-hidden="true">✓</span><span>Bisa diakses lewat browser ponsel atau komputer.</span></li>
+                    </ul>
+                </div>
+
+                <form class="register-card" id="registration-form">
+                    <div class="register-card-head">
+                        <h3>Daftar akun keluarga</h3>
+                        <p>Lengkapi informasi pengelola dan akun.</p>
+                    </div>
+                    <div class="register-fields">
+                        <label class="register-field" for="register-name">
+                            Nama lengkap pengelola
+                            <input id="register-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+                        </label>
+                        <label class="register-field" for="register-family">
+                            Nama keluarga
+                            <input id="register-family" name="family" type="text" autocomplete="organization" maxlength="80" required>
+                        </label>
+                        <label class="register-field register-field-full" for="register-email">
+                            Email
+                            <input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        </label>
+                        <label class="register-field" for="register-password">
+                            Kata sandi
+                            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <small>Minimal 8 karakter.</small>
+                        </label>
+                        <label class="register-field" for="register-password-confirm">
+                            Ulangi kata sandi
+                            <input id="register-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                        </label>
+                    </div>
+                    <button class="button register-submit" type="submit">Periksa formulir <span aria-hidden="true">→</span></button>
+                    <p class="register-status" id="registration-status" role="status" aria-live="polite" hidden></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="Personal Health Care (PHC), beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PHC</a>
+            <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
+            <div class="footer-links"><a href="daftar.html" class="active">Daftar</a><a href="fitur.html">Fitur</a><a href="cari-obat.html">Cari Obat</a><a href="konsultasi.html">Konsultasi</a><a href="apotek.html">Apotek</a><a href="jadwal-obat.html">Jadwal Obat</a><a href="emergency-qr.html">Emergency QR</a><a href="imunisasi.html">Imunisasi</a><a href="artikel.html">Artikel</a><a href="manfaat.html">Manfaat</a><a href="langganan.html">Langganan</a></div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>

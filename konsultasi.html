@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="Konsultasi dokter online di Personal Health Care (PHC) - Chat, video call, atau panggilan suara dengan dokter terlisensi.">
+    <title>Konsultasi Dokter | Personal Health Care (PHC)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z' stroke='%23176b5d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav shell" aria-label="Navigasi utama">
+            <a class="brand" href="index.html" aria-label="Personal Health Care (PHC), beranda">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12h2l1.1-2.2 1.8 4.4 1.1-2.2h1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                PHC
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="fitur.html">Fitur</a>
+                <a href="cari-obat.html">Cari Obat</a>
+                <a href="cara-kerja.html">Cara Kerja</a>
+                <a href="konsultasi.html" class="active">Konsultasi Dokter</a>
+                <a href="apotek.html">Apotek Terdekat</a>
+                <a href="langganan.html">Langganan</a>
+                <a href="daftar.html">Daftar Keluarga</a>
+                <a href="profil.html">Profil Kesehatan</a>
+                <a href="jadwal-obat.html">Jadwal Obat</a>
+                <a href="riwayat-medis.html">Riwayat Medis</a>
+                <a href="emergency-qr.html">Emergency QR</a>
+                <a href="imunisasi.html">Jadwal Imunisasi</a>
+                <a href="artikel.html">Artikel Kesehatan</a>
+                <a href="manfaat.html">Manfaat</a>
+            </div>
+            <a class="nav-cta" href="daftar.html">Daftar Akun <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section section-white" id="konsultasi">
+            <div class="shell">
+                <div class="section-head">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Konsultasi kesehatan</div>
+                    <h2>Tanya Dokter Kapan Saja</h2>
+                    <p>Konsultasi kesehatan dengan dokter terlisensi melalui chat atau video call, langsung dari perangkat Anda.</p>
+                </div>
+                <div class="telemedicine-layout">
+                    <div class="telemedicine-form">
+                        <div class="register-card-head">
+                            <h3>Ajukan konsultasi</h3>
+                            <p>Jelaskan keluhan Anda agar kami bisa mencocokkan dokter yang tepat.</p>
+                        </div>
+                        <div class="register-fields">
+                            <label class="register-field register-field-full" for="consult-name">
+                                Nama Anda
+                                <input id="consult-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+                            </label>
+                            <label class="register-field" for="consult-member">
+                                Untuk anggota keluarga
+                                <select id="consult-member" name="member">
+                                    <option value="">Saya sendiri</option>
+                                </select>
+                            </label>
+                            <label class="register-field" for="consult-specialist">
+                                Spesialis yang dibutuhkan
+                                <select id="consult-specialist" name="specialist" required>
+                                    <option value="">Pilih spesialis</option>
+                                    <option value="umum">Dokter Umum</option>
+                                    <option value="anak">Dokter Anak</option>
+                                    <option value="jantung">Dokter Jantung</option>
+                                    <option value="kulit">Dokter Kulit dan Kelamin</option>
+                                    <option value="mata">Dokter Mata</option>
+                                    <option value="gizi">Ahli Gizi</option>
+                                    <option value="jiwa">Psikolog / Psikiater</option>
+                                </select>
+                            </label>
+                            <label class="register-field register-field-full" for="consult-complaint">
+                                Keluhan utama
+                                <textarea id="consult-complaint" name="complaint" rows="4" maxlength="500" placeholder="Contoh: Saya merasa demam dan batuk sejak 3 hari yang lalu..." required></textarea>
+                            </label>
+                            <label class="register-field" for="consult-method">
+                                Metode konsultasi
+                                <select id="consult-method" name="method" required>
+                                    <option value="chat">Chat teks</option>
+                                    <option value="video">Video call</option>
+                                    <option value="voice">Panggilan suara</option>
+                                </select>
+                            </label>
+                            <button class="button register-submit" type="button" id="consult-request-btn">Ajukan Konsultasi <span aria-hidden="true">→</span></button>
+                        </div>
+                        <p class="register-status" id="consult-status" role="status" aria-live="polite" hidden></p>
+                    </div>
+                    <div class="telemedicine-info">
+                        <div class="info-card">
+                            <span class="info-icon">💬</span>
+                            <div>
+                                <h4>Chat Teks</h4>
+                                <p>Konsultasi cepat melalui teks, kapan saja Anda butuh.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">📹</span>
+                            <div>
+                                <h4>Video Call</h4>
+                                <p>Konsultasi langsung wajah terhadap wajah dengan dokter.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">📞</span>
+                            <div>
+                                <h4>Panggilan Suara</h4>
+                                <p>Konsultasi melalui telepon jika jaringan terbatas.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <span class="info-icon">📋</span>
+                            <div>
+                                <h4>Resep Digital</h4>
+                                <p>Dokter dapat memberikan resep digital yang dapat dibawa ke apotek.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="shell footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="Personal Health Care (PHC), beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PHC</a>
+            <span class="footer-copy">Merawat dengan lebih teratur, sepenuh hati.</span>
+            <div class="footer-links"><a href="konsultasi.html" class="active">Konsultasi</a><a href="fitur.html">Fitur</a><a href="cari-obat.html">Cari Obat</a><a href="apotek.html">Apotek</a><a href="jadwal-obat.html">Jadwal Obat</a><a href="emergency-qr.html">Emergency QR</a><a href="imunisasi.html">Imunisasi</a><a href="artikel.html">Artikel</a><a href="manfaat.html">Manfaat</a><a href="langganan.html">Langganan</a><a href="daftar.html">Daftar</a></div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>
