@@ -424,6 +424,24 @@
 .article-tag { display: inline-block; margin-bottom: 10px; padding: 4px 9px; border-radius: 99px; background: var(--mint); color: var(--teal-dark); font-size: 10px; font-weight: 750; }
 .article-content h3 { margin-bottom: 8px; font-size: 16px; letter-spacing: -.3px; line-height: 1.3; }
 .article-content p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.article-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -16px auto 18px; }
+.article-filter { min-height: 44px; padding: 9px 15px; border: 1px solid #dfe7df; border-radius: 999px; background: white; color: #405d55; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.article-filter:hover { border-color: #bcd5c2; background: #f6faf6; }
+.article-filter.active { border-color: var(--teal); background: var(--teal); color: white; }
+.article-result-status { min-height: 18px; margin: 0 auto 18px; color: var(--muted); font-size: 12px; text-align: center; }
+.article-card[hidden] { display: none; }
+.article-read { align-self: flex-start; margin-top: 18px; padding: 0; border: 0; background: transparent; color: var(--teal); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.article-dialog { width: min(680px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 22px; background: white; color: var(--ink); box-shadow: 0 28px 80px rgba(28,64,55,.24); }
+.article-dialog::backdrop { background: rgba(23,60,56,.58); }
+.article-dialog-header { display: flex; justify-content: space-between; gap: 18px; padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
+.article-dialog-header h2 { margin: 7px 0 0; font-size: clamp(22px, 5vw, 30px); line-height: 1.2; }
+.article-dialog-category { color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.article-dialog-close { width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 12px; background: var(--mint); color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; }
+.article-dialog-body { padding: 22px 24px 8px; color: #405d55; font-size: 14px; line-height: 1.8; }
+.article-dialog-body h3 { margin: 18px 0 8px; color: var(--ink); font-size: 17px; }
+.article-dialog-body p { margin: 0 0 12px; }
+.article-dialog-body ul { margin: 0 0 16px; padding-left: 20px; }
+.article-disclaimer { margin: 0; padding: 14px 24px 22px; color: #687a74; font-size: 11px; line-height: 1.6; }
 
 @media (max-width: 850px) {
     .medicine-search-layout { grid-template-columns: 1fr; gap: 32px; }
@@ -436,6 +454,8 @@
 
 @media (max-width: 680px) {
     .article-grid { grid-template-columns: 1fr; }
+    .article-filters { justify-content: flex-start; margin-top: 0; }
+    .article-filter { min-height: 44px; flex: 1 1 calc(33.333% - 8px); padding: 8px 10px; }
     .medicine-card-name h4 { font-size: 13px; }
     .pharmacy-card-name h4 { font-size: 13px; }
     .immunization-card-name h4 { font-size: 13px; }

@@ -107,6 +107,97 @@
         });
     };
 
+    const articleFilters = document.querySelectorAll(".article-filter");
+    const articleCards = document.querySelectorAll(".article-card");
+    const articleStatus = document.querySelector(".article-result-status");
+    const articleDialog = document.querySelector(".article-dialog");
+
+    const articleContent = {
+        gizi: {
+            category: "Gizi",
+            title: "Pola Makan Sehat untuk Lansia",
+            body: "<p>Pola makan lansia sebaiknya menyediakan energi yang cukup dari makanan bergizi, tanpa berlebihan pada gula, garam, dan lemak jenuh.</p><h3>Hal yang dapat diterapkan</h3><ul><li>Makan sayur, buah, sumber protein, dan karbohidrat utuh secara seimbang.</li><li>Pastikan tubuh cukup terhidrasi dan sesuaikan tekstur makanan bila sulit menelan.</li><li>Batasi makanan tinggi garam, gula, serta lemak jenuh.</li></ul><h3>Kapan perlu bantuan?</h3><p>Jika terjadi penurunan nafsu makan, berat badan turun, atau kesulitan menelan, konsultasikan dengan dokter atau ahli gizi.</p>"
+        },
+        tidur: {
+            category: "Tidur",
+            title: "Tidur Nyenyak untuk Kesehatan Mental",
+            body: "<p>Kualitas tidur memengaruhi suasana hati, konsentrasi, dan daya tahan tubuh. Rutinitas yang konsisten dapat membantu tidur lebih nyenyak.</p><h3>Cara menjaga rutinitas tidur</h3><ul><li>Tidur dan bangun pada jam yang sama setiap hari.</li><li>Kurangi layar, kopi, dan aktivitas berat menjelang tidur.</li><li>Ciptakan ruang tidur yang tenang, gelap, dan nyaman.</li></ul><p>Jika insomnia berlangsung lama atau mengganggu aktivitas sehari-hari, bicarakan dengan tenaga kesehatan.</p>"
+        },
+        olahraga: {
+            category: "Olahraga",
+            title: "Olahraga Ringan untuk Lansia",
+            body: "<p>Aktivitas ringan secara teratur dapat membantu menjaga kekuatan, keseimbangan, dan mobilitas. Mulailah perlahan dan sesuaikan dengan kemampuan.</p><h3>Contoh gerakan aman</h3><ul><li>Jalan santai 10–20 menit bila kondisi memungkinkan.</li><li>Peregangan ringan untuk bahu, pinggang, dan kaki.</li><li>Latihan keseimbangan sambil berpegangan pada kursi yang kokoh.</li></ul><p>Hentikan aktivitas jika terasa nyeri, pusing, sesak napas, atau tidak nyaman, lalu cari bantuan medis.</p>"
+        },
+        jantung: {
+            category: "Jantung",
+            title: "Mengenal Hipertensi dan Pengendaliannya",
+            body: "<p>Hipertensi adalah tekanan darah yang tetap tinggi dan sering tidak menimbulkan gejala. Pemeriksaan rutin penting untuk mendeteksi perubahan.</p><h3>Pencegahan dan pengendalian</h3><ul><li>Kurangi garam serta makanan olahan.</li><li>Bergerak secara teratur dan pertahankan berat badan sehat.</li><li>Ikuti jadwal pemeriksaan dan aturan obat dari dokter.</li></ul><p>Tekanan darah sangat tinggi, nyeri dada, atau sesak napas memerlukan penanganan medis segera.</p>"
+        },
+        gigi: {
+            category: "Gigi",
+            title: "Kesehatan Gigi dan Mulut untuk Semua Usia",
+            body: "<p>Perawatan gigi dan mulut membantu mencegah karies, penyakit gusi, bau mulut, serta masalah menelan atau makan.</p><h3>Perawatan harian</h3><ul><li>Sikat gigi dua kali sehari menggunakan pasta gigi berfluorida.</li><li>Bersihkan sela gigi dengan benang gigi atau alat yang direkomendasikan.</li><li>Periksa gigi secara rutin dan segera bila ada nyeri atau perdarahan gusi.</li></ul>"
+        },
+        mental: {
+            category: "Mental",
+            title: "Mengenali Gejala Dini Depresi pada Lansia",
+            body: "<p>Depresi bukan bagian normal dari penuaan. Perubahan suasana hati yang menetap atau hilangnya minat perlu diperhatikan.</p><h3>Tanda yang perlu dicermati</h3><ul><li>Kesedihan atau kehilangan minat yang berlangsung hampir setiap hari.</li><li>Perubahan tidur, nafsu makan, atau energi.</li><li>Menarik diri dari keluarga dan kegiatan.</li></ul><p>Bila ada pikiran untuk menyakiti diri sendiri, segera cari bantuan darurat atau hubungi layanan kesehatan terdekat.</p>"
+        }
+    };
+
+    if (articleFilters.length > 0 && articleCards.length > 0) {
+        articleFilters.forEach((filter) => {
+            filter.addEventListener("click", () => {
+                const category = filter.dataset.category;
+                let visibleCount = 0;
+
+                articleFilters.forEach((item) => {
+                    const selected = item === filter;
+                    item.classList.toggle("active", selected);
+                    item.setAttribute("aria-pressed", String(selected));
+                });
+
+                articleCards.forEach((card) => {
+                    const visible = category === "Semua" || card.dataset.category === category;
+                    card.hidden = !visible;
+                    if (visible) visibleCount += 1;
+                });
+
+                articleStatus.textContent = category === "Semua"
+                    ? `Menampilkan semua ${visibleCount} artikel.`
+                    : `Menampilkan ${visibleCount} artikel kategori ${category}.`;
+            });
+        });
+    }
+
+    if (articleDialog) {
+        const dialogTitle = articleDialog.querySelector("#article-dialog-title");
+        const dialogCategory = articleDialog.querySelector(".article-dialog-category");
+        const dialogBody = articleDialog.querySelector(".article-dialog-body");
+        const closeButton = articleDialog.querySelector(".article-dialog-close");
+        let articleTrigger = null;
+
+        document.querySelectorAll(".article-read").forEach((button) => {
+            button.addEventListener("click", () => {
+                const article = articleContent[button.dataset.article];
+                if (!article) return;
+                articleTrigger = button;
+                dialogCategory.textContent = article.category;
+                dialogTitle.textContent = article.title;
+                dialogBody.innerHTML = article.body;
+                articleDialog.showModal();
+            });
+        });
+
+        closeButton.addEventListener("click", () => articleDialog.close());
+        articleDialog.addEventListener("click", (event) => {
+            if (event.target === articleDialog) articleDialog.close();
+        });
+        articleDialog.addEventListener("close", () => {
+            articleTrigger?.focus();
+        });
+    }
+
     const escapeHtml = (text) => {
         const div = document.createElement("div");
         div.textContent = text;

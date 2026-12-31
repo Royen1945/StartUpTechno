@@ -47,59 +47,87 @@
                     <h2>Artikel Kesehatan</h2>
                     <p>Baca artikel dan tips kesehatan yang dipersiapkan untuk keluarga dan lansia.</p>
                 </div>
+                <div class="article-filters" aria-label="Filter artikel kesehatan">
+                    <button type="button" class="article-filter active" data-category="Semua" aria-pressed="true">Semua</button>
+                    <button type="button" class="article-filter" data-category="Gizi" aria-pressed="false">Gizi</button>
+                    <button type="button" class="article-filter" data-category="Tidur" aria-pressed="false">Tidur</button>
+                    <button type="button" class="article-filter" data-category="Olahraga" aria-pressed="false">Olahraga</button>
+                    <button type="button" class="article-filter" data-category="Jantung" aria-pressed="false">Jantung</button>
+                    <button type="button" class="article-filter" data-category="Gigi" aria-pressed="false">Gigi</button>
+                    <button type="button" class="article-filter" data-category="Mental" aria-pressed="false">Mental</button>
+                </div>
+                <p class="article-result-status" aria-live="polite"></p>
                 <div class="article-grid">
-                    <article class="article-card">
+                    <article class="article-card" data-category="Gizi">
                         <div class="article-image" aria-hidden="true">🍎</div>
                         <div class="article-content">
                             <span class="article-tag">Gizi</span>
                             <h3>Pola Makan Sehat untuk Lansia</h3>
                             <p>Pentingnya nutrisi seimbang untuk menjaga kesehatan lansia dan mencegah penyakit kronis.</p>
+                            <button type="button" class="article-read" data-article="gizi">Baca artikel <span aria-hidden="true">→</span></button>
                         </div>
                     </article>
-                    <article class="article-card">
+                    <article class="article-card" data-category="Tidur">
                         <div class="article-image" aria-hidden="true">💤</div>
                         <div class="article-content">
                             <span class="article-tag">Tidur</span>
                             <h3>Tidur Nyenyak untuk Kesehatan Mental</h3>
                             <p>Tips mengatasi insomnia dan menjaga kualitas tidur yang baik.</p>
+                            <button type="button" class="article-read" data-article="tidur">Baca artikel <span aria-hidden="true">→</span></button>
                         </div>
                     </article>
-                    <article class="article-card">
+                    <article class="article-card" data-category="Olahraga">
                         <div class="article-image" aria-hidden="true">🏃</div>
                         <div class="article-content">
                             <span class="article-tag">Olahraga</span>
                             <h3>Olahraga Ringan untuk Lansia</h3>
                             <p>Gerakan sederhana yang dapat dilakukan di rumah untuk menjaga kebugaran.</p>
+                            <button type="button" class="article-read" data-article="olahraga">Baca artikel <span aria-hidden="true">→</span></button>
                         </div>
                     </article>
-                    <article class="article-card">
+                    <article class="article-card" data-category="Jantung">
                         <div class="article-image" aria-hidden="true">❤️</div>
                         <div class="article-content">
                             <span class="article-tag">Jantung</span>
                             <h3>Mengenal Hipertensi dan Pengendaliannya</h3>
                             <p>Cara mendeteksi dini tekanan darah tinggi dan mengelolanya.</p>
+                            <button type="button" class="article-read" data-article="jantung">Baca artikel <span aria-hidden="true">→</span></button>
                         </div>
                     </article>
-                    <article class="article-card">
+                    <article class="article-card" data-category="Gigi">
                         <div class="article-image" aria-hidden="true">🦷</div>
                         <div class="article-content">
                             <span class="article-tag">Gigi</span>
                             <h3>Kesehatan Gigi dan Mulut untuk Semua Usia</h3>
                             <p>Pentingnya pemeriksaan gigi rutin dan cara menyikat gigi yang benar.</p>
+                            <button type="button" class="article-read" data-article="gigi">Baca artikel <span aria-hidden="true">→</span></button>
                         </div>
                     </article>
-                    <article class="article-card">
+                    <article class="article-card" data-category="Mental">
                         <div class="article-image" aria-hidden="true">🧠</div>
                         <div class="article-content">
                             <span class="article-tag">Mental</span>
                             <h3>Mengenali Gejala Dini Depresi pada Lansia</h3>
                             <p>Tanda-tanda yang perlu diperhatikan dan cara mendapatkan bantuan.</p>
+                            <button type="button" class="article-read" data-article="mental">Baca artikel <span aria-hidden="true">→</span></button>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
     </main>
+
+    <dialog class="article-dialog" aria-labelledby="article-dialog-title">
+        <div class="article-dialog-header">
+            <div>
+                <span class="article-dialog-category"></span>
+                <h2 id="article-dialog-title"></h2>
+            </div>
+            <button type="button" class="article-dialog-close" aria-label="Tutup artikel">×</button>
+        </div>
+        <div class="article-dialog-body"></div>
+        <p class="article-disclaimer">Konten ini bersifat edukatif dan tidak menggantikan konsultasi dengan tenaga kesehatan.</p>
+    </dialog>
 
     <footer>
         <div class="shell footer-inner">
