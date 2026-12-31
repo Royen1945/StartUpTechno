@@ -441,6 +441,52 @@
     .immunization-card-name h4 { font-size: 13px; }
 }
 
+@media (max-width: 850px) {
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 12px;
+        right: 12px;
+        z-index: 110;
+        max-height: calc(100vh - 88px);
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: 0 18px 42px rgba(28, 64, 55, .16);
+    }
+
+    .nav-links.is-collapsed { display: none; }
+
+    .nav-links a {
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 14px;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 680px) {
+    .float-note.family,
+    .float-note.med {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav.shell { width: calc(100% - 16px); }
+    .nav { gap: 8px; }
+    .brand { gap: 6px; font-size: 15px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .nav-collapse-toggle { width: 72px; padding: 0 8px; font-size: 12px; }
+    .nav-cta { min-height: 44px; padding: 8px 10px; font-size: 11px; }
+}
+
 /* --- Motion & interaction enhancements --- */
         .nav-collapse-toggle {
             flex: 0 0 auto;
