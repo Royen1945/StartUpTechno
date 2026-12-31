@@ -1069,15 +1069,39 @@
             navToggle.setAttribute("aria-label", collapsed ? "Tampilkan daftar navigasi" : "Sembunyikan daftar navigasi");
         };
 
-        setCollapsed(window.matchMedia("(max-width: 850px)").matches);
+        const navMobileQuery = window.matchMedia("(max-width: 1400px)");
+        setCollapsed(navMobileQuery.matches);
 
-        const navMobileQuery = window.matchMedia("(max-width: 850px)");
         navMobileQuery.addEventListener("change", (event) => {
             setCollapsed(event.matches);
         });
 
         navToggle.addEventListener("click", () => {
             setCollapsed(!navLinksEl.classList.contains("is-collapsed"));
+        });
+
+        navLinksEl.addEventListener("click", (event) => {
+            if (event.target instanceof Element && event.target.closest("a")) {
+                setCollapsed(true);
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            if (
+                !navLinksEl.classList.contains("is-collapsed") &&
+                event.target instanceof Node &&
+                !navToggle.contains(event.target) &&
+                !navLinksEl.contains(event.target)
+            ) {
+                setCollapsed(true);
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !navLinksEl.classList.contains("is-collapsed")) {
+                setCollapsed(true);
+                navToggle.focus();
+            }
         });
     }
 
