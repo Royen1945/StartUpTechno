@@ -13,7 +13,11 @@
     const status = document.querySelector("#emergency-qr-status");
     const downloadButton = document.querySelector("#emergency-qr-download");
     const qrCodeGenerator = window.qrcode;
-    qrCodeGenerator.stringToBytes = qrCodeGenerator.stringToBytesFuncs["UTF-8"];
+    if (qrCodeGenerator) {
+        qrCodeGenerator.stringToBytes = qrCodeGenerator.stringToBytesFuncs["UTF-8"];
+    }
+
+    if (!form) return;
 
     const clearQr = () => {
         result.hidden = true;

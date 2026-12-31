@@ -594,7 +594,7 @@
             clearStatus(medicalStatus);
         });
 
-        medicalForm.addEventListener("submit", (event) => {
+        medicalForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             medicalFilesInput.setCustomValidity("");
             if (!medicalForm.reportValidity()) {
@@ -635,16 +635,22 @@
                 }).format(new Date())
             };
 
-            files.forEach((file) => {
-                const doc = {
-                    id: `meddoc-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                    fileName: file.name,
-                    size: formatMedicalFileSize(file.size),
-                    previewUrl: URL.createObjectURL(file),
-                    ...details
-                };
-                state.medicalDocuments.push(doc);
+            const readAsDataUrl = (file) => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(file);
             });
+
+            const newDocs = await Promise.all(files.map(async (file) => ({
+                id: `meddoc-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+                fileName: file.name,
+                size: formatMedicalFileSize(file.size),
+                previewUrl: await readAsDataUrl(file),
+                ...details
+            })));
+
+            state.medicalDocuments.push(...newDocs);
             save();
             renderMedicalDocuments();
             toast(medicalStatus, `${files.length} foto ditambahkan ke arsip dan tersimpan.`);
@@ -665,9 +671,6 @@
             const card = removeButton.closest(".medical-document");
             const docId = card.dataset.docId;
             const doc = state.medicalDocuments.find((d) => d.id === docId);
-            if (doc && doc.previewUrl) {
-                URL.revokeObjectURL(doc.previewUrl);
-            }
             const fileName = card.querySelector(".medical-document-title").textContent;
 
             state.medicalDocuments = state.medicalDocuments.filter((d) => d.id !== docId);
@@ -678,133 +681,6 @@
 
         medicalSubmit.disabled = false;
         renderMedicalDocuments();
-    }
-
-    const emergencyQrForm = document.querySelector("#emergency-qr-form");
-    const emergencyQrNameInput = document.querySelector("#emergency-qr-name");
-    const emergencyQrBloodInput = document.querySelector("#emergency-qr-blood");
-    const emergencyQrContactInput = document.querySelector("#emergency-qr-contact");
-    const emergencyQrAllergiesInput = document.querySelector("#emergency-qr-allergies");
-    const emergencyQrCanvas = document.querySelector("#emergency-qr-canvas");
-    const emergencyQrResult = document.querySelector("#emergency-qr-result");
-    const emergencyQrPayload = document.querySelector("#emergency-qr-payload");
-    const emergencyQrSize = document.querySelector("#emergency-qr-size");
-    const emergencyQrStatus = document.querySelector("#emergency-qr-status");
-    const emergencyQrDownload = document.querySelector("#emergency-qr-download");
-    const qrCodeGenerator = window.qrcode;
-    if (qrCodeGenerator) {
-        qrCodeGenerator.stringToBytes = qrCodeGenerator.stringToBytesFuncs["UTF-8"];
-    }
-
-    if (emergencyQrForm) {
-        const clearQr = () => {
-            emergencyQrResult.hidden = true;
-            emergencyQrCanvas.width = 0;
-            emergencyQrCanvas.height = 0;
-            emergencyQrPayload.textContent = "";
-            emergencyQrSize.textContent = "";
-            emergencyQrDownload.disabled = true;
-        };
-
-        emergencyQrForm.addEventListener("input", () => {
-            const hadGeneratedQr = !emergencyQrResult.hidden;
-            clearQr();
-            if (hadGeneratedQr) {
-                emergencyQrStatus.textContent = "Data berubah. Buat ulang QR agar isinya sesuai.";
-                emergencyQrStatus.hidden = false;
-            } else {
-                emergencyQrStatus.textContent = "";
-                emergencyQrStatus.hidden = true;
-            }
-        });
-
-        emergencyQrForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-            emergencyQrNameInput.setCustomValidity(emergencyQrNameInput.value.trim() ? "" : "Masukkan nama lengkap.");
-            if (!emergencyQrForm.reportValidity()) {
-                return;
-            }
-
-            const cleanText = (value) => value.trim().replace(/\s+/g, " ");
-            const details = [
-                "PHC Emergency",
-                `Nama: ${cleanText(emergencyQrNameInput.value)}`
-            ];
-            if (emergencyQrBloodInput.value) {
-                details.push(`Darah: ${emergencyQrBloodInput.value}`);
-            }
-            if (cleanText(emergencyQrAllergiesInput.value)) {
-                details.push(`Alergi: ${cleanText(emergencyQrAllergiesInput.value)}`);
-            }
-            if (cleanText(emergencyQrContactInput.value)) {
-                details.push(`Kontak: ${cleanText(emergencyQrContactInput.value)}`);
-            }
-            const payload = details.join("\n");
-            const byteLength = new TextEncoder().encode(payload).length;
-            const qr = qrCodeGenerator(0, "L");
-            qr.addData(payload, "Byte");
-
-            try {
-                qr.make();
-            } catch (error) {
-                const errorMessage = error instanceof Error ? error.message : String(error);
-                if (errorMessage.startsWith("code length overflow.")) {
-                    emergencyQrStatus.textContent = "Informasi melebihi kapasitas maksimum QR. Ringkas informasi dan coba lagi.";
-                } else {
-                    console.error("Gagal membuat emergency QR.", error);
-                    emergencyQrStatus.textContent = "QR gagal dibuat. Coba lagi atau gunakan browser lain.";
-                }
-                emergencyQrStatus.hidden = false;
-                return;
-            }
-
-            const context = emergencyQrCanvas.getContext("2d");
-            if (!context) {
-                emergencyQrStatus.textContent = "Browser ini tidak dapat menggambar QR. Coba browser lain.";
-                emergencyQrStatus.hidden = false;
-                return;
-            }
-
-            const quietZone = 4;
-            const moduleScale = 8;
-            const moduleCount = qr.getModuleCount();
-            const canvasSize = (moduleCount + quietZone * 2) * moduleScale;
-            emergencyQrCanvas.width = canvasSize;
-            emergencyQrCanvas.height = canvasSize;
-            context.fillStyle = "#ffffff";
-            context.fillRect(0, 0, canvasSize, canvasSize);
-            context.fillStyle = "#173c38";
-            for (let y = 0; y < moduleCount; y += 1) {
-                for (let x = 0; x < moduleCount; x += 1) {
-                    if (qr.isDark(y, x)) {
-                        context.fillRect(
-                            (x + quietZone) * moduleScale,
-                            (y + quietZone) * moduleScale,
-                            moduleScale,
-                            moduleScale
-                        );
-                    }
-                }
-            }
-
-            const version = (moduleCount - 17) / 4;
-            emergencyQrCanvas.setAttribute("aria-label", `Kode QR darurat untuk ${cleanText(emergencyQrNameInput.value)}`);
-            emergencyQrPayload.textContent = payload;
-            emergencyQrSize.textContent = `${byteLength} byte · QR versi ${version}`;
-            emergencyQrResult.hidden = false;
-            emergencyQrDownload.disabled = false;
-            emergencyQrStatus.textContent = "QR dibuat di perangkat ini saja. Pastikan informasi sudah benar sebelum membagikannya.";
-            emergencyQrStatus.hidden = false;
-        });
-
-        emergencyQrDownload.addEventListener("click", () => {
-            const link = document.createElement("a");
-            link.download = "phc-emergency-qr.png";
-            link.href = emergencyQrCanvas.toDataURL("image/png");
-            document.body.append(link);
-            link.click();
-            link.remove();
-        });
     }
 
     const medicineDatabase = {
@@ -1169,11 +1045,11 @@
         });
 
         renderImmunizations();
+        refreshImmunizationMembers();
     }
 
     refreshMemberOptions();
     refreshConsultMembers();
-    refreshImmunizationMembers();
 
     const navLinksEl = document.querySelector("#nav-links");
     const navShellEl = document.querySelector(".nav.shell");
@@ -1184,7 +1060,7 @@
         navToggle.setAttribute("aria-controls", "nav-links");
         navToggle.setAttribute("aria-label", "Sembunyikan daftar navigasi");
         navToggle.setAttribute("aria-expanded", "true");
-        navToggle.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        navToggle.innerHTML = '<span class="toggle-label">Menu</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         navLinksEl.insertAdjacentElement("afterend", navToggle);
 
         const setCollapsed = (collapsed) => {
@@ -1194,6 +1070,11 @@
         };
 
         setCollapsed(window.matchMedia("(max-width: 850px)").matches);
+
+        const navMobileQuery = window.matchMedia("(max-width: 850px)");
+        navMobileQuery.addEventListener("change", (event) => {
+            setCollapsed(event.matches);
+        });
 
         navToggle.addEventListener("click", () => {
             setCollapsed(!navLinksEl.classList.contains("is-collapsed"));
