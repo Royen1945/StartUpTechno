@@ -23,6 +23,10 @@
         }
         a { color: inherit; text-decoration: none; }
         button { font: inherit; }
+        button,
+        input,
+        select,
+        textarea { -webkit-appearance: none; appearance: none; }
         .shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
         .topbar { height: 72px; display: flex; align-items: center; border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 100; }
         .nav.shell { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
@@ -52,7 +56,26 @@
         h1 span { color: var(--teal); font-family: "Lora", Georgia, "Times New Roman", serif; font-weight: 500; font-style: italic; letter-spacing: -3px; }
         .hero-copy { max-width: 480px; margin-bottom: 28px; color: var(--muted); font-size: 16px; line-height: 1.75; }
         .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-        .button { padding: 15px 23px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 15px 23px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--teal);
+            color: white;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.2;
+            text-align: center;
+            cursor: pointer;
+            transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .button:hover { background: var(--teal-dark); box-shadow: 0 8px 20px rgba(23,107,93,.25); }
         .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; font-weight: 700; }
         .text-link svg { color: var(--teal); transition: transform .2s ease; }
         .text-link:hover svg { transform: translateX(4px); }
@@ -235,7 +258,21 @@
         .emergency-qr-code canvas { display: block; width: min(100%, 360px); height: auto; image-rendering: pixelated; }
         .emergency-qr-size { margin: 12px 0; color: #829089; font-size: 10px; text-align: center; }
         .emergency-qr-payload { overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; padding: 14px; border-radius: 11px; background: #f6f8f4; color: var(--ink); font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
-        .emergency-qr-download { width: 100%; margin-top: 14px; }
+        .emergency-qr-download {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 14px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--teal);
+            color: white;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+        .emergency-qr-download:disabled { background: #aebbb6; cursor: not-allowed; }
         .benefits { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
         .benefit-art { position: relative; min-height: 360px; display: grid; place-items: center; overflow: hidden; border-radius: 24px; background: #edf3eb; }
         .benefit-art::before, .benefit-art::after { content: ""; position: absolute; border: 1px solid rgba(23,107,93,.12); border-radius: 50%; }
@@ -430,7 +467,21 @@
 .article-filter.active { border-color: var(--teal); background: var(--teal); color: white; }
 .article-result-status { min-height: 18px; margin: 0 auto 18px; color: var(--muted); font-size: 12px; text-align: center; }
 .article-card[hidden] { display: none; }
-.article-read { align-self: flex-start; margin-top: 18px; padding: 0; border: 0; background: transparent; color: var(--teal); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.article-read {
+            align-self: flex-start;
+            min-height: 44px;
+            margin-top: 18px;
+            padding: 8px 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: var(--teal);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.3;
+            cursor: pointer;
+        }
 .article-dialog { width: min(680px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 22px; background: white; color: var(--ink); box-shadow: 0 28px 80px rgba(28,64,55,.24); }
 .article-dialog::backdrop { background: rgba(23,60,56,.58); }
 .article-dialog-header { display: flex; justify-content: space-between; gap: 18px; padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
