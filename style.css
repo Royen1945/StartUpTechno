@@ -49,7 +49,7 @@
         .eyebrow-dot { width: 7px; height: 7px; background: var(--coral); border-radius: 50%; animation: dot-breathe 2.4s ease-in-out infinite; }
         h1, h2, h3, p { margin-top: 0; }
         h1 { max-width: 550px; margin: 20px 0 19px; font-size: clamp(42px, 5vw, 65px); line-height: 1.06; letter-spacing: -3.4px; font-weight: 700; }
-        h1 span { color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-style: italic; letter-spacing: -3px; }
+        h1 span { color: var(--teal); font-family: "Lora", Georgia, "Times New Roman", serif; font-weight: 500; font-style: italic; letter-spacing: -3px; }
         .hero-copy { max-width: 480px; margin-bottom: 28px; color: var(--muted); font-size: 16px; line-height: 1.75; }
         .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
         .button { padding: 15px 23px; }
