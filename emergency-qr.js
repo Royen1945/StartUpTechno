@@ -40,7 +40,7 @@
         }
     });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
         nameInput.setCustomValidity(nameInput.value.trim() ? "" : "Masukkan nama lengkap.");
         if (!form.reportValidity()) {
@@ -61,6 +61,10 @@
         if (cleanText(contactInput.value)) {
             details.push(`Kontak: ${cleanText(contactInput.value)}`);
         }
+        const tokenBytes = new Uint8Array(32);
+        crypto.getRandomValues(tokenBytes);
+        const qrToken = Array.from(tokenBytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        details.push(`Token: ${qrToken}`);
         const payload = details.join("\n");
         const byteLength = new TextEncoder().encode(payload).length;
         const qr = qrCodeGenerator(0, "L");
@@ -110,12 +114,35 @@
         }
 
         const version = (moduleCount - 17) / 4;
+        try {
+            const response = await fetch("api.php?action=create_emergency_qr", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: cleanText(nameInput.value),
+                    bloodType: bloodInput.value,
+                    contact: cleanText(contactInput.value),
+                    allergies: cleanText(allergiesInput.value),
+                    qrToken
+                })
+            });
+            const result = await response.json();
+            if (!response.ok || result.success === false) {
+                throw new Error(result.message || "QR tidak dapat disimpan.");
+            }
+        } catch (error) {
+            clearQr();
+            status.textContent = error instanceof Error ? error.message : "QR tidak dapat disimpan.";
+            status.hidden = false;
+            return;
+        }
         canvas.setAttribute("aria-label", `Kode QR darurat untuk ${cleanText(nameInput.value)}`);
         payloadPreview.textContent = payload;
         sizeLabel.textContent = `${byteLength} byte · QR versi ${version}`;
         result.hidden = false;
         downloadButton.disabled = false;
-        status.textContent = "QR dibuat di perangkat ini saja. Pastikan informasi sudah benar sebelum membagikannya.";
+        status.textContent = "QR dibuat dan tersimpan aman di akun keluarga.";
         status.hidden = false;
     });
 

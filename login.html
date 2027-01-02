@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk | Personal Health Care (PHC)</title>
+    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="brand.css?v=2">
+</head>
+<body>
+    <a class="skip-link" href="#login-main">Lewati ke konten utama</a>
+    <main id="login-main">
+        <section class="section section-white">
+            <div class="shell register-layout">
+                <div class="register-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Akun keluarga</div>
+                    <h1>Masuk ke Personal Health Care</h1>
+                    <p>Kelola profil kesehatan, jadwal obat, imunisasi, konsultasi, dan arsip keluarga.</p>
+                </div>
+                <form class="register-card" id="login-form">
+                    <div class="register-card-head">
+                        <h3>Masuk</h3>
+                        <p>Gunakan email yang didaftarkan.</p>
+                    </div>
+                    <div class="register-fields">
+                        <label class="register-field register-field-full" for="login-email">
+                            Email
+                            <input id="login-email" name="email" type="email" autocomplete="email" required>
+                        </label>
+                        <label class="register-field register-field-full" for="login-password">
+                            Kata sandi
+                            <span class="password-input-wrap">
+                                <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                                <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Tampilkan kata sandi" aria-pressed="false">Tampilkan</button>
+                            </span>
+                        </label>
+                    </div>
+                    <button class="button register-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
+                    <p class="register-status" id="login-status" role="status" aria-live="polite" hidden></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <script>
+        document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.passwordToggle);
+                if (!input) return;
+                const showPassword = input.type === "password";
+                input.type = showPassword ? "text" : "password";
+                button.textContent = showPassword ? "Sembunyikan" : "Tampilkan";
+                button.setAttribute("aria-label", showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+                button.setAttribute("aria-pressed", String(showPassword));
+            });
+        });
+
+        document.querySelector("#login-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const status = document.querySelector("#login-status");
+            const submit = event.currentTarget.querySelector("button[type='submit']");
+            submit.disabled = true;
+            try {
+                const response = await fetch("api.php?action=login", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: document.querySelector("#login-email").value,
+                        password: document.querySelector("#login-password").value
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok || result.success === false) {
+                    throw new Error(result.message || "Gagal masuk.");
+                }
+                sessionStorage.removeItem("phc_server_synced");
+                window.location.href = "profil.html";
+            } catch (error) {
+                status.textContent = error.message;
+                status.hidden = false;
+                submit.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -12,6 +12,82 @@
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || { ...DEFAULTS };
 
+    const apiRequest = async (action, payload = {}, options = {}) => {
+        const requestOptions = {
+            method: options.method || "POST",
+            credentials: "same-origin",
+            headers: options.headers || {},
+            ...options
+        };
+        if (requestOptions.method === "GET") {
+            delete requestOptions.body;
+        } else if (payload instanceof FormData) {
+            requestOptions.body = payload;
+        } else {
+            requestOptions.headers = {
+                "Content-Type": "application/json",
+                ...requestOptions.headers
+            };
+            requestOptions.body = JSON.stringify(payload);
+        }
+        const response = await fetch(`api.php?action=${encodeURIComponent(action)}`, requestOptions);
+        const result = await response.json();
+        if (!response.ok || result.success === false) {
+            throw new Error(result.message || "Permintaan gagal diproses.");
+        }
+        return result;
+    };
+
+    const syncServerState = async () => {
+        try {
+            const result = await apiRequest("bootstrap", {}, { method: "GET", headers: {}, body: undefined });
+            state = { ...DEFAULTS, ...result.data };
+            state.profiles = state.profiles.map((profile) => ({
+                ...profile,
+                id: String(profile.id)
+            }));
+            state.medications = state.medications.map((medication) => ({
+                ...medication,
+                id: String(medication.id),
+                memberId: medication.memberId == null ? "" : String(medication.memberId)
+            }));
+            state.medicalDocuments = state.medicalDocuments.map((document) => ({
+                ...document,
+                id: String(document.id),
+                memberId: document.memberId == null ? "" : String(document.memberId),
+                type: document.type || document.documentType,
+                previewUrl: document.previewUrl || document.filePath,
+                size: document.size || (document.fileSize ? formatServerFileSize(document.fileSize) : ""),
+                date: document.date || (document.createdAt ? new Date(document.createdAt).toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }) : "")
+            }));
+            state.immunizations = state.immunizations.map((immunization) => ({
+                ...immunization,
+                id: String(immunization.id),
+                memberId: String(immunization.memberId),
+                vaccine: immunization.vaccine || immunization.vaccineName || immunization.vaccine_code
+            }));
+            save();
+            if (!sessionStorage.getItem("phc_server_synced")) {
+                sessionStorage.setItem("phc_server_synced", "1");
+                window.location.reload();
+            }
+            return true;
+        } catch (error) {
+            if (error.message !== "Silakan masuk terlebih dahulu.") {
+                console.error(error);
+            }
+            return false;
+        }
+    };
+
+    const formatServerFileSize = (size) => size < 1024 * 1024
+        ? `${Math.max(1, Math.round(size / 1024))} KB`
+        : `${(size / (1024 * 1024)).toFixed(1)} MB`;
+
     const save = () => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     };
@@ -35,6 +111,20 @@
         el.hidden = true;
         el.textContent = "";
     };
+
+    document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(button.dataset.passwordToggle);
+            if (!input) return;
+            const showPassword = input.type === "password";
+            input.type = showPassword ? "text" : "password";
+            button.textContent = showPassword ? "Sembunyikan" : "Tampilkan";
+            button.setAttribute("aria-label", showPassword
+                ? `Sembunyikan ${input.name === "passwordConfirm" ? "ulangi kata sandi" : "kata sandi"}`
+                : `Tampilkan ${input.name === "passwordConfirm" ? "ulangi kata sandi" : "kata sandi"}`);
+            button.setAttribute("aria-pressed", String(showPassword));
+        });
+    });
 
     const menuToggle = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector("#nav-links");
@@ -223,7 +313,7 @@
             clearStatus(registrationStatus);
         });
 
-        registrationForm.addEventListener("submit", (event) => {
+        registrationForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             registrationPasswordConfirm.setCustomValidity("");
 
@@ -237,9 +327,21 @@
                 return;
             }
 
-            toast(registrationStatus, "Akun keluarga siap digunakan. Data disimpan di perangkat ini.");
-            registrationPassword.value = "";
-            registrationPasswordConfirm.value = "";
+            registrationSubmit.disabled = true;
+            try {
+                await apiRequest("register", {
+                    name: document.querySelector("#register-name").value.trim(),
+                    family: document.querySelector("#register-family").value.trim(),
+                    email: document.querySelector("#register-email").value.trim(),
+                    password: registrationPassword.value
+                });
+                localStorage.removeItem(STORAGE_KEY);
+                sessionStorage.removeItem("phc_server_synced");
+                window.location.href = "profil.html";
+            } catch (error) {
+                toast(registrationStatus, error.message, true);
+                registrationSubmit.disabled = false;
+            }
         });
 
         registrationSubmit.disabled = false;
@@ -347,7 +449,7 @@
             clearStatus(profileStatus);
         });
 
-        profileForm.addEventListener("submit", (event) => {
+        profileForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             profileNameInput.setCustomValidity(
                 profileNameInput.value.trim() ? "" : "Masukkan nama anggota keluarga."
@@ -358,7 +460,6 @@
             }
 
             const profile = {
-                id: `profile-${Date.now()}`,
                 name: profileNameInput.value.trim(),
                 relationship: profileRelationshipInput.value,
                 birthdate: profileBirthdateInput.value,
@@ -366,15 +467,24 @@
                 allergies: profileAllergiesInput.value.trim()
             };
 
-            state.profiles.push(profile);
-            save();
-            renderProfiles();
-            toast(profileStatus, `Profil ${profile.name} ditambahkan dan tersimpan.`);
-            profileForm.reset();
-            profileNameInput.focus();
+            profileSubmit.disabled = true;
+            try {
+                const result = await apiRequest("create_profile", profile);
+                profile.id = String(result.id);
+                state.profiles.push(profile);
+                save();
+                renderProfiles();
+                toast(profileStatus, `Profil ${profile.name} ditambahkan dan tersimpan.`);
+                profileForm.reset();
+                profileNameInput.focus();
+            } catch (error) {
+                toast(profileStatus, error.message, true);
+            } finally {
+                profileSubmit.disabled = false;
+            }
         });
 
-        profileList.addEventListener("click", (event) => {
+        profileList.addEventListener("click", async (event) => {
             if (!(event.target instanceof Element)) {
                 return;
             }
@@ -388,14 +498,19 @@
             const profileId = card.dataset.profileId;
             const memberName = state.profiles.find((p) => p.id === profileId)?.name ?? "";
 
-            state.profiles = state.profiles.filter((p) => p.id !== profileId);
-            state.medications = state.medications.filter((m) => m.memberId !== profileId);
-            state.immunizations = state.immunizations.filter((i) => i.memberId !== profileId);
-            save();
-            renderProfiles();
-            renderMedications();
-            renderImmunizations();
-            toast(profileStatus, `Profil ${memberName} dihapus.`);
+            try {
+                await apiRequest("delete_profile", { id: profileId });
+                state.profiles = state.profiles.filter((p) => p.id !== profileId);
+                state.medications = state.medications.filter((m) => m.memberId !== profileId);
+                state.immunizations = state.immunizations.filter((i) => i.memberId !== profileId);
+                save();
+                renderProfiles();
+                renderMedications();
+                renderImmunizations();
+                toast(profileStatus, `Profil ${memberName} dihapus.`);
+            } catch (error) {
+                toast(profileStatus, error.message, true);
+            }
         });
 
         profileSubmit.disabled = false;
@@ -518,7 +633,7 @@
             medicationSubmit.disabled = !hasProfiles;
         });
 
-        medicationForm.addEventListener("submit", (event) => {
+        medicationForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             if (!medicationForm.reportValidity()) {
                 return;
@@ -526,7 +641,6 @@
 
             const selectedMember = medicationForm.elements.namedItem("member");
             const medicine = {
-                id: `med-${Date.now()}`,
                 name: medicationNameInput.value.trim(),
                 memberId: selectedMember.value || "",
                 time: medicationTimeInput.value,
@@ -534,15 +648,24 @@
                 note: medicationNoteInput.value.trim()
             };
 
-            state.medications.push(medicine);
-            save();
-            renderMedications();
-            toast(medicationStatus, "Jadwal harian ditambahkan dan tersimpan.");
-            medicationForm.reset();
-            medicationNameInput.focus();
+            medicationSubmit.disabled = true;
+            try {
+                const result = await apiRequest("create_medication", medicine);
+                medicine.id = String(result.id);
+                state.medications.push(medicine);
+                save();
+                renderMedications();
+                toast(medicationStatus, "Jadwal harian ditambahkan dan tersimpan.");
+                medicationForm.reset();
+                medicationNameInput.focus();
+            } catch (error) {
+                toast(medicationStatus, error.message, true);
+            } finally {
+                medicationSubmit.disabled = false;
+            }
         });
 
-        medicationList.addEventListener("click", (event) => {
+        medicationList.addEventListener("click", async (event) => {
             if (!(event.target instanceof Element)) {
                 return;
             }
@@ -558,10 +681,15 @@
             window.clearTimeout(medicationTimers.get(reminderId));
             medicationTimers.delete(reminderId);
 
-            state.medications = state.medications.filter((m) => m.id !== reminderId);
-            save();
-            renderMedications();
-            toast(medicationStatus, `Jadwal ${medicineName} dihapus.`);
+            try {
+                await apiRequest("delete_medication", { id: reminderId });
+                state.medications = state.medications.filter((m) => m.id !== reminderId);
+                save();
+                renderMedications();
+                toast(medicationStatus, `Jadwal ${medicineName} dihapus.`);
+            } catch (error) {
+                toast(medicationStatus, error.message, true);
+            }
         });
 
         medicationReminders.addEventListener("click", (event) => {
@@ -726,20 +854,25 @@
                 }).format(new Date())
             };
 
-            const readAsDataUrl = (file) => new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = () => reject(reader.error);
-                reader.readAsDataURL(file);
-            });
-
-            const newDocs = await Promise.all(files.map(async (file) => ({
-                id: `meddoc-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-                fileName: file.name,
-                size: formatMedicalFileSize(file.size),
-                previewUrl: await readAsDataUrl(file),
-                ...details
-            })));
+            const newDocs = [];
+            for (const file of files) {
+                const formData = new FormData();
+                formData.append("file", file);
+                formData.append("documentType", details.type);
+                formData.append("memberId", details.memberId);
+                formData.append("note", details.note);
+                const result = await apiRequest("create_document", formData);
+                newDocs.push({
+                    id: String(result.id),
+                    fileName: file.name,
+                    size: formatMedicalFileSize(file.size),
+                    previewUrl: result.filePath,
+                    type: details.type,
+                    memberId: details.memberId,
+                    note: details.note,
+                    date: details.date
+                });
+            }
 
             state.medicalDocuments.push(...newDocs);
             save();
@@ -749,7 +882,7 @@
             medicalFileSummary.textContent = "";
         });
 
-        medicalList.addEventListener("click", (event) => {
+        medicalList.addEventListener("click", async (event) => {
             if (!(event.target instanceof Element)) {
                 return;
             }
@@ -764,10 +897,15 @@
             const doc = state.medicalDocuments.find((d) => d.id === docId);
             const fileName = card.querySelector(".medical-document-title").textContent;
 
-            state.medicalDocuments = state.medicalDocuments.filter((d) => d.id !== docId);
-            save();
-            renderMedicalDocuments();
-            toast(medicalStatus, `Dokumen ${fileName} dihapus.`);
+            try {
+                await apiRequest("delete_document", { id: docId });
+                state.medicalDocuments = state.medicalDocuments.filter((d) => d.id !== docId);
+                save();
+                renderMedicalDocuments();
+                toast(medicalStatus, `Dokumen ${fileName} dihapus.`);
+            } catch (error) {
+                toast(medicalStatus, error.message, true);
+            }
         });
 
         medicalSubmit.disabled = false;
@@ -926,7 +1064,7 @@
     };
 
     if (consultRequestBtn) {
-        consultRequestBtn.addEventListener("click", () => {
+        consultRequestBtn.addEventListener("click", async () => {
             clearStatus(consultStatus);
             if (!consultNameInput.value.trim()) {
                 consultNameInput.setCustomValidity("Masukkan nama Anda.");
@@ -953,8 +1091,22 @@
                 ? state.profiles.find((p) => p.id === consultMemberInput.value)?.name
                 : "Saya sendiri";
 
-            toast(consultStatus, `Konsultasi dengan dokter ${consultSpecialistInput.value} telah diajukan untuk ${member}. Konfirmasi jadwal akan dikirim melalui email.`);
-            consultForm?.reset();
+            consultRequestBtn.disabled = true;
+            try {
+                await apiRequest("create_consultation", {
+                    memberId: consultMemberInput.value,
+                    name: consultNameInput.value.trim(),
+                    specialist: consultSpecialistInput.value,
+                    complaint: consultComplaintInput.value.trim(),
+                    method: consultMethodInput.value
+                });
+                toast(consultStatus, `Konsultasi dengan dokter ${consultSpecialistInput.value} telah diajukan untuk ${member}.`);
+                consultForm?.reset();
+            } catch (error) {
+                toast(consultStatus, error.message, true);
+            } finally {
+                consultRequestBtn.disabled = false;
+            }
         });
     }
 
@@ -1113,26 +1265,39 @@
             immunizationSubmit.disabled = !(hasProfiles && allFilled);
         });
 
-        immunizationForm.addEventListener("submit", (event) => {
+        immunizationForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             if (!immunizationForm.reportValidity()) {
                 return;
             }
 
             const immunization = {
-                id: `imm-${Date.now()}`,
                 memberId: immunizationMemberInput.value,
                 vaccine: immunizationVaccineInput.value,
                 date: immunizationDateInput.value,
                 note: immunizationNoteInput.value.trim()
             };
 
-            state.immunizations.push(immunization);
-            save();
-            renderImmunizations();
-            toast(immunizationStatus, "Jadwal vaksinasi ditambahkan dan tersimpan.");
-            immunizationForm.reset();
             immunizationSubmit.disabled = true;
+            try {
+                const result = await apiRequest("create_immunization", {
+                    memberId: immunization.memberId,
+                    vaccineCode: immunization.vaccine,
+                    vaccineName: immunizationVaccineInput.selectedOptions[0].textContent,
+                    date: immunization.date,
+                    note: immunization.note
+                });
+                immunization.id = String(result.id);
+                state.immunizations.push(immunization);
+                save();
+                renderImmunizations();
+                toast(immunizationStatus, "Jadwal vaksinasi ditambahkan dan tersimpan.");
+                immunizationForm.reset();
+            } catch (error) {
+                toast(immunizationStatus, error.message, true);
+            } finally {
+                immunizationSubmit.disabled = true;
+            }
         });
 
         renderImmunizations();
@@ -1195,6 +1360,8 @@
             }
         });
     }
+
+    syncServerState();
 
     const revealTargets = document.querySelectorAll(".feature-grid, .steps-grid, .impact-grid, .article-grid, .telemedicine-info, .pharmacy-layout, .medicine-search-layout, .immunization-layout, .emergency-qr-layout, .profile-layout, .medication-layout, .medical-layout");
     if (revealTargets.length > 0) {

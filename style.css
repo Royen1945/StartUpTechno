@@ -31,8 +31,8 @@
         .topbar { height: 72px; display: flex; align-items: center; border-bottom: 1px solid var(--line); background: var(--white); position: sticky; top: 0; z-index: 100; }
         .nav.shell { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
         .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 100%; }
-        .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; letter-spacing: -.5px; white-space: nowrap; color: var(--ink); }
-        .brand-mark { width: 44px; height: 44px; display: grid; place-items: center; background: var(--teal); color: white; border-radius: 14px; }
+        .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.5px; white-space: nowrap; color: var(--ink); }
+        .brand-mark { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; background: var(--teal); color: white; border-radius: 14px; }
         .brand-mark svg { width: 24px; height: 24px; }
         .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
         .nav-links a { font-size: 14px; font-weight: 600; color: #526963; padding: 6px 11px; border-radius: 8px; transition: all .2s ease; white-space: nowrap; }
@@ -158,6 +158,25 @@
         .subscription-amount strong { font-size: clamp(27px, 4vw, 36px); letter-spacing: -1.5px; }
         .subscription-amount span { color: var(--muted); font-size: 12px; }
         .subscription-button { width: 100%; }
+        .payment-panel { width: min(820px, 100%); margin: 28px auto 0; padding: clamp(24px, 4vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 18px 48px rgba(28,64,55,.07); }
+        .payment-methods { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
+        .payment-method-label { grid-column: 1 / -1; width: 100%; margin: 0 0 12px; padding: 0; font-size: 13px; font-weight: 750; }
+        .payment-methods label { display: flex !important; align-items: center; gap: 10px; min-width: 0; min-height: 58px; padding: 12px; border: 1px solid #dfe7df; border-radius: 12px; background: #fcfdfb; cursor: pointer; }
+        .payment-methods label:last-of-type { grid-column: 1 / -1; }
+        .payment-methods label:has(input:checked) { border-color: var(--teal); background: var(--mint); }
+        .payment-methods input { flex: 0 0 auto; accent-color: var(--teal); }
+        .payment-methods span { display: grid; min-width: 0; gap: 2px; }
+        .payment-methods small { color: var(--muted); font-size: 11px; }
+        .payment-instructions { margin-top: 18px; padding: 16px; border-left: 4px solid var(--teal); border-radius: 10px; background: var(--mint); line-height: 1.7; }
+        .payment-instructions h4 { margin: 0 0 8px; }
+        .payment-instructions p { margin: 0 0 8px; }
+        .payment-instructions .payment-note { margin-bottom: 0; color: #5f756c; font-size: 12px; }
+        .payment-qris { display: grid; justify-items: center; gap: 10px; margin-top: 18px; padding: 20px; border: 1px solid #dce8dd; border-radius: 14px; background: #fcfdfb; text-align: center; }
+        .payment-qris[hidden] { display: none !important; }
+        .payment-qris h4 { margin: 0; }
+        .payment-qris p { max-width: 520px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+        .payment-qris canvas { max-width: 100%; height: auto; padding: 10px; border: 1px solid #dfe7df; border-radius: 12px; background: white; }
+        .payment-qris .button { margin-top: 4px; }
         .register-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 64px; }
         .register-copy { padding-top: 16px; }
         .register-copy .eyebrow { margin-bottom: 14px; }
@@ -178,6 +197,17 @@
         .register-field input:focus, .register-field select:focus, .register-field textarea:focus { border-color: var(--teal); outline: 3px solid rgba(23,107,93,.12); background: white; }
         .register-field input[type="file"] { min-height: 0; padding: 8px; font-size: 12px; }
         .register-field input[type="file"]::file-selector-button { margin-right: 10px; padding: 7px 10px; border: 0; border-radius: 7px; background: var(--mint); color: var(--teal-dark); font: inherit; font-weight: 700; cursor: pointer; }
+        .password-input-wrap { position: relative; display: block; width: 100%; min-width: 0; }
+        .password-input-wrap input { padding-right: 88px; }
+        .password-toggle { position: absolute; top: 50%; right: 8px; z-index: 1; min-height: 32px; padding: 6px 8px; transform: translateY(-50%); border: 0; border-radius: 8px; background: var(--mint); color: var(--teal-dark); font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+        .password-toggle:hover { background: #dcece2; }
+        .password-toggle:focus-visible { outline: 3px solid rgba(23,107,93,.25); outline-offset: 2px; }
+        @media (max-width: 680px) {
+            .password-input-wrap input { min-height: 48px; padding: 10px 102px 10px 13px; }
+            .password-toggle { right: 7px; min-height: 34px; max-width: 88px; padding: 7px 9px; white-space: nowrap; font-size: 10px; }
+            #registration-form .register-submit { margin-top: 18px; }
+            #login-form .register-submit { margin-top: 18px; }
+        }
         .register-field textarea { min-height: 90px; resize: vertical; }
         .register-field small { color: #7a8a82; font-size: 11px; font-weight: 400; }
         .field-optional { color: #829089; font-size: 10px; font-weight: 400; }
@@ -185,6 +215,8 @@
         .register-submit:disabled { cursor: not-allowed; opacity: .65; }
         .register-submit:disabled:hover { transform: none; box-shadow: none; }
         .register-status { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--mint); color: var(--teal-dark); font-size: 12px; line-height: 1.6; }
+        #registration-form .register-submit { margin-top: 24px; }
+        #login-form .register-submit { margin-top: 22px; }
         .profile-form > .register-submit, .medication-form > .register-submit, .medical-form > .register-submit, .emergency-qr-form > .register-submit { margin-top: 20px; }
         .profile-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; gap: 22px; }
         .profile-form { min-width: 0; }
@@ -305,7 +337,7 @@
         .pitch-button:hover { background: #edf5ef; color: var(--teal-dark); }
         footer { padding: 40px 0 24px; border-top: 1px solid var(--line); background: var(--white); }
         .footer-inner { display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; }
-        .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 750; color: var(--ink); }
+        .footer-brand { display: inline-flex; align-items: center; gap: 8px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 800; color: var(--ink); }
         .footer-brand .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
         .footer-brand .brand-mark svg { width: 16px; height: 16px; }
         .footer-copy { color: var(--muted); font-size: 13px; font-weight: 500; }
@@ -321,7 +353,7 @@
         @media (max-width: 1400px) {
             .topbar { height: 68px; }
             .brand { gap: 10px; font-size: 18px; }
-            .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+            .brand-mark { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; }
             .brand-mark svg { width: 22px; height: 22px; }
             .nav-cta { min-height: 56px; padding: 9px 18px; font-size: 13px; }
             .nav-links { gap: 10px; }
@@ -345,7 +377,7 @@
             .topbar { height: 64px; }
             .nav { gap: 12px; }
             .brand { gap: 8px; font-size: 16px; }
-            .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+            .brand-mark { width: 36px; height: 36px; flex-basis: 36px; border-radius: 10px; }
             .brand-mark svg { width: 20px; height: 20px; }
             .nav-cta { min-height: 48px; margin-left: auto; padding: 8px 14px; font-size: 12px; }
             .menu-toggle { display: none !important; }
@@ -368,6 +400,7 @@
             .steps-grid { grid-template-columns: 1fr; row-gap: 34px; }
             .subscription-card { grid-template-columns: 1fr; gap: 24px; }
             .subscription-price { padding: 22px; }
+            .payment-methods { grid-template-columns: 1fr; }
             .step-number { margin-bottom: 20px; }
             .step h3 { font-size: 18px; }
             .step p { font-size: 14px; }
@@ -568,9 +601,10 @@
     .nav.shell { width: calc(100% - 16px); }
     .nav { gap: 8px; }
     .brand { gap: 6px; font-size: 15px; }
-    .brand-mark { width: 34px; height: 34px; }
+    .brand-mark { width: 34px; height: 34px; flex: 0 0 34px; }
     .nav-collapse-toggle { width: 72px; padding: 0 8px; font-size: 12px; }
     .nav-cta { min-height: 44px; padding: 8px 10px; font-size: 11px; }
+    .brand-mark { flex: 0 0 34px; }
 }
 
 /* --- Motion & interaction enhancements --- */
